@@ -13,7 +13,7 @@ const STATS = [
   { number: '2', count: 2, suffix: '', label: '年经验' },
   { number: '30+', count: 30, suffix: '+', label: '已完成项目' },
   { number: '1w+', count: 1, suffix: 'w+', label: '销量' },
-  { number: '500w+', count: 500, suffix: 'w+', label: '销售额' },
+  { number: '650w+', count: 650, suffix: 'w+', label: '销售额' },
 ]
 
 const PANELS = [
@@ -39,7 +39,7 @@ const PANELS = [
               ))}
             </svg>
           </span>我是Thomas，<br />
-          一名独立工业设计师。
+          一名工业设计师。
         </p>
         <p className="about__bio">
           专注于工业设计与产品创新，在功能理性与美学表达之间寻找平衡。
@@ -54,6 +54,18 @@ const PANELS = [
           相信好的设计无需解释——<br />
           它自然地融入生活，让复杂变简单，让日常更有温度。
         </p>
+        {/* 2026-12-12 用户要求(先看效果):教育背景段落下、底部左右按钮
+           与导视小圆圈上方,左对齐放 public/images/123.png,左边与
+           文字左边对齐 */}
+        <img
+          src={OSS + '/images/123.png'}
+          alt=""
+          className="about__panel-extra-img"
+          loading="lazy"
+          decoding="async"
+          srcSet={getSrcSet(OSS + '/images/123.png')}
+          sizes="(min-width: 768px) 640px, calc(100vw - 48px)"
+        />
       </>
     ),
   },
@@ -67,7 +79,7 @@ const PANELS = [
           <div className="about__timeline-dot" />
           <div className="about__timeline-body">
             <h4 className="about__timeline-title">工业设计师</h4>
-            <p className="about__timeline-sub">西安艾克派创新有限公司 · 2025.9 — 至今</p>
+            <p className="about__timeline-sub">西安艾克派创新有限公司 · 2025.9 — 2026.12</p>
             <p className="about__timeline-desc">
               负责 EDC 产品全流程设计，三款产品在 Kickstarter 上众筹超百万人民币。
             </p>

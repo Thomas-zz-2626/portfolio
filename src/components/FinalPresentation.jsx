@@ -18,10 +18,10 @@ const FINAL_IMAGE_5 = OSS + '/images/edc/pendant-1/5.png'
 /* Generation 2 收尾大图(2026-11-02 用户要求):卡片最底部、全屏贴边 */
 const GEN2_IMAGE = OSS + '/images/edc/pendant-1/6.jpg'
 /* 图 7/图 8(2026-11-02 用户要求):7.png 在 6.jpg 上方、8.png 在
-   6.jpg 下方,均版心宽。7.png 仍为浅灰虚线占位(用户稍后替换);
-   8.png 已于 2026-11-05 被用户替换为真实图 2752×1700(白底、
-   全不透明,LQIP 安全)——衍生图 + manifest 已补,SW v12 清旧占位缓存 */
-const PLACEHOLDER_IMAGE = OSS + '/images/edc/pendant-1/7.png'
+   6.jpg 下方,均版心宽。7.png 原为浅灰虚线占位,2026-11-29 已被
+   图10 取代(该图位不再用 7.png);8.png 已于 2026-11-05 被用户
+   替换为真实图 2752×1700(白底、全不透明,LQIP 安全)——衍生图 +
+   manifest 已补,SW v12 清旧占位缓存 */
 const PLACEHOLDER_IMAGE_8 = OSS + '/images/edc/pendant-1/8.png'
 /* 图 9-1/9-2(2026-11-07 用户要求):8.png 下方两图并行——左图贴页面
    左缘、右图贴页面右缘、中间相接,各占页面半宽;两图同 2752×1536、
@@ -61,6 +61,12 @@ const FINAL_GRID_14 = ['14-1.png', '14-2.png', '14-3.png', '14-4.png'].map(
 /* 图 15(2026-11-07 用户要求):卡片最下面、页面宽度(通栏贴边,
    同 4.png/8.png 先例,无圆角);2752×1536 全不透明(LQIP 安全) */
 const FINAL_IMAGE_15 = OSS + '/images/edc/pendant-1/15.png'
+/* 图 10(2026-11-29 用户要求):原「color」标题下的预留图位(7.png)
+   换成图10,版心宽 16:9;2560×1440 全不透明(LQIP 安全) */
+const FINAL_IMAGE_10 = OSS + '/images/edc/pendant-1/10.png'
+/* 图 17(2026-11-29 用户要求):14 四宫格下方「最终众筹价格」标题下,
+   版心宽;1979×958 全不透明(LQIP 安全) */
+const FINAL_IMAGE_17 = OSS + '/images/edc/pendant-1/17.png'
 /* 图 16(2026-11-11 用户要求):「color」图(7.png)下方、6.jpg 上方,
    版心宽 min(1400,vw−48) 圆角 8px;上方大标题「最终众筹价格」;
    1940×814 全不透明(LQIP 安全) */
@@ -68,8 +74,11 @@ const FINAL_IMAGE_16 = OSS + '/images/edc/pendant-1/16.png'
 
 export default function FinalPresentation() {
   const showcaseRef = useRef(null)
+  const slotVideoRef = useRef(null)
   const lqip = getLqip(FINAL_IMAGE)
   const lqip5 = getLqip(FINAL_IMAGE_5)
+  const lqip10 = getLqip(FINAL_IMAGE_10)
+  const lqip17 = getLqip(FINAL_IMAGE_17)
   const lqipGen2 = getLqip(GEN2_IMAGE)
   const lqip8 = getLqip(PLACEHOLDER_IMAGE_8)
   const lqip91 = getLqip(PAIR_IMAGE_LEFT)
@@ -106,10 +115,37 @@ export default function FinalPresentation() {
     videos.forEach((v) => io.observe(v))
     return () => io.disconnect()
   }, [])
+
+  // 视频11(2026-11-29 用户要求):滚动到就自动循环播放,不需要点击——
+  // 进视口自动播、离视口暂停(与上方两行视频同款 IO 机制,
+  // threshold 0.5);reduced-motion 不自动播(规范 v1)
+  useEffect(() => {
+    const v = slotVideoRef.current
+    if (!v) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const p = v.play()
+            if (p) p.catch(() => {})
+          } else {
+            v.pause()
+          }
+        })
+      },
+      { threshold: 0.5 }
+    )
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
   return (
     <section className="finalpres">
-      <h2 className="finalpres__title">最终呈现</h2>
-      <figure className="finalpres__figure">
+      <h2 className="finalpres__title">
+        {/* 2026-11-29 用户要求:标题下橙色短横线 */}
+        <span className="lightbox__intro-title-accent">最终呈现</span>
+      </h2>
+      <figure className="finalpres__figure finalpres__figure--4">
         <img
           src={FINAL_IMAGE}
           srcSet={getSrcSet(FINAL_IMAGE)}
@@ -119,6 +155,11 @@ export default function FinalPresentation() {
           decoding="async"
           style={lqip ? { backgroundImage: `url(${lqip})`, backgroundSize: 'cover' } : undefined}
         />
+        {/* 2026-11-29 用户要求:图4 左边二分之一居中处叠大标题
+           「短坠设计，干净利落」+橙色短横线(中心=图宽 25% 处) */}
+        <figcaption className="finalpres__fig4-title">
+          <span className="lightbox__intro-title-accent">短坠设计，干净利落</span>
+        </figcaption>
       </figure>
       {/* 4 下面再接 5(2026-10-22 用户要求):下方整体白底区——5 收为版心、
           小字白底黑字(位置不变) */}
@@ -154,19 +195,18 @@ export default function FinalPresentation() {
             )
           })}
         </div>
-        {/* 「color」中标题(2026-11-02 用户要求):7.png 占位图正上方,
-            与「形态推演/工程推演」同款中标题档(居中、标题档字号
-            clamp(14px,2.8vw,36px)、900、白底黑字 #171717) */}
-        <h2 className="finalpres__mid-title">color</h2>
-        {/* 图 7 占位(2026-11-02 用户要求):6.jpg 上方、版心宽 16:9;
-            7.png 是浅灰虚线占位图,用户稍后直接替换该文件(替换后
-            需重生成衍生图 + SW 升版清缓存);暂不挂 srcset/LQIP */}
-        <figure className="finalpres__placeholder">
+        {/* 2026-11-29 用户要求:「color」标题去掉;预留图位替换成
+            图10(版心宽 16:9);图10 与上方四宫格(5-3/5-4)的间隙 =
+            四宫格内部间隙 clamp(8px,1.5vw,16px) */}
+        <figure className="finalpres__placeholder finalpres__placeholder--10">
           <img
-            src={PLACEHOLDER_IMAGE}
+            src={FINAL_IMAGE_10}
             alt=""
+            srcSet={getSrcSet(FINAL_IMAGE_10)}
+            sizes={SIZES.board}
             loading="lazy"
             decoding="async"
+            style={lqip10 ? { backgroundImage: `url(${lqip10})`, backgroundSize: 'cover' } : undefined}
           />
         </figure>
         {/* 图 16(2026-11-11 用户要求):「color」图(7.png)下方、6.jpg
@@ -199,11 +239,17 @@ export default function FinalPresentation() {
             decoding="async"
             style={lqipGen2 ? { backgroundImage: `url(${lqipGen2})`, backgroundSize: 'cover' } : undefined}
           />
-          <figcaption className="finalpres__gen2-title">Generation 2</figcaption>
+          <figcaption className="finalpres__gen2-title">
+            {/* 2026-11-29 用户要求:标题下橙色短横线 */}
+            <span className="lightbox__intro-title-accent">Generation 2</span>
+          </figcaption>
         </figure>
         {/* 「第二代改进点」中标题(2026-11-04 用户改,原「第二代的两个版本
             区别」):图 8 正上方,与「color」同款中标题档 */}
-        <h2 className="finalpres__mid-title">第二代改进点</h2>
+        <h2 className="finalpres__mid-title">
+          {/* 2026-11-29 用户要求:标题下橙色短横线 */}
+          <span className="lightbox__intro-title-accent">第二代改进点</span>
+        </h2>
         {/* 图 8(2026-11-02 用户要求加位;2026-11-05 用户替换文件为
             真实图 2752×1700 白底;2026-11-05 再改页面宽度左右贴边):
             6.jpg 下方、通栏无圆角。已挂 srcset/LQIP(衍生图 2026-11-05
@@ -268,24 +314,27 @@ export default function FinalPresentation() {
             />
           </div>
         </div>
-        {/* 视频位(2026-11-07 用户要求):9-4 下方版心宽视频槽——src 指向
-            9-5.mp4,用户稍后把文件放进 public/images/edc/pendant-1/ 即生效,
-            无需改代码;poster 可选同名 9-5-poster.jpg;当前无源文件时显示
-            浅灰虚线占位框(加载到元数据后自动摘除虚线);
-            下方小字说明居中对齐视频(复用 finalpres__caption 样式) */}
+        {/* 视频位(2026-11-07 用户要求):9-4 下方版心宽视频槽。
+            2026-11-29 用户要求:换成文件夹里的视频 11(HEVC 已转
+            H.264 crf18 原地替换,1.8MB→0.64MB),下方小字改为
+            「三根氚管，亮度更高」 */}
         <figure className="finalpres__video">
           <video
-            src={OSS + '/images/edc/pendant-1/9-5.mp4'}
-            poster={OSS + '/images/edc/pendant-1/9-5-poster.jpg'}
-            controls
+            ref={slotVideoRef}
+            src={OSS + '/images/edc/pendant-1/11.mp4'}
             muted
             loop
             playsInline
             preload="metadata"
             aria-label="产品演示视频"
             onLoadedMetadata={(e) => { e.currentTarget.classList.add('finalpres__video--ready') }}
+            onLoadedData={(e) => {
+              const v = e.currentTarget
+              if (!v.paused) return
+              try { v.currentTime = 0.001 } catch { /* noop */ }
+            }}
           />
-          <figcaption className="finalpres__caption">视频说明文字待补充</figcaption>
+          <figcaption className="finalpres__caption">三根氚管，亮度更高</figcaption>
         </figure>
         {/* ── 最终呈现·视频板块(2026-11-07 用户要求):9-5 视频位下方 ──
             大标题「最终呈现」+ 两个「左视频右文字」行,排布与钢笔式毛笔
@@ -296,7 +345,10 @@ export default function FinalPresentation() {
             标题与描述文案为用户 2026-11-07 提供定稿;小字字号与钢笔式
             毛笔 showcase 右侧描述同档(var(--fs-small)) */}
         <section ref={showcaseRef} className="finalpres__showcase">
-          <h2 className="finalpres__showcase-title">最终呈现</h2>
+          <h2 className="finalpres__showcase-title">
+            {/* 2026-11-29 用户要求:标题下橙色短横线 */}
+            <span className="lightbox__intro-title-accent">最终呈现</span>
+          </h2>
           <div className="finalpres__showcase-grid">
             {SHOWCASE_VIDEOS.map((item) => (
               <div key={item.src} className="finalpres__showcase-split">
@@ -349,6 +401,22 @@ export default function FinalPresentation() {
             )
           })}
         </div>
+        {/* 2026-11-29 用户要求:14 四宫格下空几行+居中大标题
+           「最终众筹价格」(自带橙色短横线);下面放图17(版心宽度) */}
+        <h2 className="finalpres__price-title finalpres__price-title--17" data-reveal>
+          <span className="finalpres__price-title-text">最终众筹价格</span>
+        </h2>
+        <figure className="finalpres__placeholder finalpres__placeholder--17">
+          <img
+            src={FINAL_IMAGE_17}
+            srcSet={getSrcSet(FINAL_IMAGE_17)}
+            sizes={SIZES.board}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={lqip17 ? { backgroundImage: `url(${lqip17})`, backgroundSize: 'cover' } : undefined}
+          />
+        </figure>
         {/* 图 15(2026-11-07 用户要求):卡片最下面一张、页面宽度通栏贴边
             (同 4.png/8.png 先例,无圆角);上距与 gen2 通栏图同款
             clamp(24px,4vh,48px);已挂 srcset/LQIP(衍生图 2026-11-07

@@ -17,15 +17,22 @@
 /* 标题板块:50vh 白底静态布局,标题 + 细横线 + 小字整组垂直居中;
    内容超半页时自然长高不溢出 */
 .lightbox__shell-pitch {
-  min-height: 50vh;
-  min-height: 50svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(48px, 8vh, 96px) 24px;
+  /* 手机(<768):2026-11-18 用户常设规则——大留白标题在手机只留一点
+     距离、视觉分隔即可;桌面(≥768)恢复 50vh 半页(见下方 media) */
+  padding: clamp(40px, 6vh, 64px) 24px;
   box-sizing: border-box;
   text-align: center;
+}
+@media (min-width: 768px) {
+  .lightbox__shell-pitch {
+    min-height: 50vh;
+    min-height: 50svh;
+    padding: clamp(48px, 8vh, 96px) 24px;
+  }
 }
 .lightbox__shell-title {
   /* 收缩包住文字 */
@@ -40,13 +47,6 @@
   color: #171717;
 }
 /* 标题下方细横线:短居中 1px 线(半透明黑) */
-.lightbox__shell-divider {
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: clamp(20px, 3vh, 32px) 0 0;
-  background: rgba(0, 0, 0, 0.35);
-}
 /* 小字:标题→横线 = 横线→小字 同间距(用户要求);一行放下:
    不换行 + 全站小字档统一字号(≥768px 时单行) */
 .lightbox__shell-sub {
@@ -111,13 +111,6 @@
 }
 /* 标题下方小横线(2026-10-19 用户要求):与外壳标题横线同款
    56×1 半透明黑,居中;标题→横线 = 横线→句子 同间距 */
-.lightbox__purpose-divider {
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: clamp(20px, 3vh, 32px) auto 0;
-  background: rgba(0, 0, 0, 0.35);
-}
 /* 句子块:fit-content 居中(遮罩正好包住整句);虚线框 = 未揭开时的
    "这里可以揭开"淡淡指示(另一指示是句子透过半透明遮罩隐约可见)。
    首次揭开后虚线框淡出(border-color 过渡,纯绘制不触发布局)。 */
@@ -186,6 +179,7 @@
    贴边图不做圆角(圆角会露白角,与"贴边"矛盾);
    aspect-ratio 3840/2160 预留画幅防 CLS。 */
 .lightbox__purpose-process-hero {
+  position: relative; /* 2026-11-29:小字叠入图内底部,作定位锚点 */
   width: 100%;
   margin: 0 0 24px;
 }
@@ -201,11 +195,13 @@
    一段→两段、左对齐→居中;2026-10-22 用户三改:再贴近,8px→0
    直接贴图) */
 .lightbox__purpose-process-caption {
-  display: block;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 24px;
-  box-sizing: border-box;
+  /* 2026-11-29 用户要求:小字放到图2-1 内部的底部贴边
+     (叠在图上、底缘与图底缘重合,居中) */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(1200px, calc(100% - 48px));
   text-align: center;
   font-size: var(--fs-small);
   font-weight: var(--fw-small);
@@ -218,6 +214,16 @@
 }
 .lightbox__purpose-process-caption p + p {
   margin-top: 0.5em;
+}
+/* 2026-12-12 用户要求:手机端图2-1 与其小字不再叠在同一页,
+   小字移到图片下方正常流式排布 */
+@media (max-width: 767px) {
+  .lightbox__purpose-process-caption {
+    position: static;
+    transform: none;
+    width: auto;
+    padding: 10px 20px 0;
+  }
 }
 .lightbox__purpose-process-toggle {
   display: flex;

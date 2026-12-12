@@ -48,7 +48,10 @@ export default function FormDerivation() {
   return (
     <section className="formder">
       <div className="formder__inner">
-        <h2 className="formder__title">形态推演</h2>
+        <h2 className="formder__title">
+          {/* 2026-11-29 用户要求:标题下橙色短横线 */}
+          <span className="lightbox__intro-title-accent">形态推演</span>
+        </h2>
         <div className="formder__stage">
           <div className="formder__row1">
             <div className="formder__left">

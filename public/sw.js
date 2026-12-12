@@ -7,7 +7,7 @@
 // 版本号变更即整体失效,无需逐条清理。
 // 2026-11-14:资源路径全部改相对,站点可部署在 /portfolio/ 子路径;
 // 缓存判定改用注册 scope 前缀(根路径 scope='/' → 前缀为空,行为不变)。
-const VERSION = 'v23' // 2026-11-15:升版强制清除旧缓存(OSS 已删除,清理旧 OSS 缓存/旧应用壳),本地直读不变
+const VERSION = 'v32' // 2026-12-06:pen-3 图重编号(2.png 同 URL 换内容),升版清衍生图缓存
 
 const OSS_BASE = 'https://myportfolio26.oss-cn-hangzhou.aliyuncs.com'
 // OSS 欠费期间 = false:/images/* 直接原站(本地预览/局域网/GitHub Pages);

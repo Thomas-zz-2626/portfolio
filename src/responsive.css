@@ -15,12 +15,14 @@
    横向静态行;<768 竖向堆叠(见 CmfSteps.jsx/css)。 */
 
 @media (max-width: 767px) {
-  /* 1) 全局关闭 position:sticky 定格 */
+  /* 1) 全局关闭 position:sticky 定格。
+     例外(2026-11-26 用户要求):首图四行字钉针 .lightbox__first-meta-pin
+     保持 sticky——否则手机端四行字随首图一滚就走"消失",桌面是钉在
+     视口底一直可见的 */
   .cmfsteps__band-title,
   .cmfsteps__stage,
   .finalpres__showcase-text,
   .lightbox__showcase-text,
-  .lightbox__first-meta-pin,
   .lightbox__finalstack-title,
   .lightbox__finalstack-wrap,
   .swr__inner,
@@ -30,12 +32,116 @@
     will-change: auto !important;
   }
 
+  /* 最终呈现堆叠图(2026-11-26 用户要求):手机端四张往下平铺、图与图
+     之间留一点间隙、四张图与标题靠近一点——桌面 100vh 钉住盒在此
+     改回自然高度,首卡负边距清零 */
+  .lightbox__finalstack-title {
+    height: auto !important;
+    padding-top: clamp(24px, 4vh, 40px) !important;
+    /* 2026-11-26 用户再改:与四张图之间留一点空隙(不紧挨) */
+    margin-bottom: clamp(12px, 2vh, 20px) !important;
+  }
+  .lightbox__finalstack-wrap {
+    height: auto !important;
+  }
+  .lightbox__finalstack-wrap:first-of-type {
+    margin-top: 0 !important;
+  }
+  .lightbox__finalstack-wrap + .lightbox__finalstack-wrap {
+    margin-top: clamp(10px, 2vh, 16px) !important;
+  }
+
+  /* 卡片内首页下方四行字(2026-11-26 用户要求):手机端相对应地缩小
+     一点,并页面视觉居中;首图叠压四行字(--overlay)不在此列 */
+  .lightbox__meta:not(.lightbox__meta--overlay) .lightbox__meta-rows {
+    width: -webkit-fit-content;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .lightbox__meta:not(.lightbox__meta--overlay) .lightbox__meta-label,
+  .lightbox__meta:not(.lightbox__meta--overlay) .lightbox__meta-value {
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+  .lightbox__meta--inline .lightbox__meta-line {
+    text-align: center;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+
+  /* 首图四行字(2026-11-26 用户要求"补回来"):手机端恢复四行排布
+     (原 ≤768 规则把四行收成单行)——行显示、单行隐藏;文字抬到底部
+     溶解带(48px)之上,滚动时随钉针留在视口底(钉针已在 sticky
+     豁免名单) */
+  .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-rows {
+    display: block;
+  }
+  .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-line {
+    display: none;
+  }
+  .lightbox__first-media .lightbox__meta--overlay-inline {
+    padding: 0 0 56px 20px;
+  }
+  /* 四行排布紧凑化:手机图矮,行距/字号收敛避免占满整图 */
+  .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-row {
+    padding: 1px 0;
+    gap: 10px;
+  }
+  .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-label,
+  .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-value {
+    font-size: 13px;
+  }
+  .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-label {
+    min-width: 32px;
+  }
+
+  /* 空气炸锅(2026-11-26 用户要求):手机端四行字移到首图下方、
+     恢复四行排布(原 ≤768 规则把四行收成单行)、整体居中 */
+  .lightbox__hero-image-wrap .lightbox__meta--overlay-inline {
+    position: static;
+    padding: 20px 24px 24px;
+  }
+  .lightbox__hero-image-wrap .lightbox__meta--overlay-inline .lightbox__meta-rows {
+    display: block;
+    width: -webkit-fit-content;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .lightbox__hero-image-wrap .lightbox__meta--overlay-inline .lightbox__meta-line {
+    display: none;
+  }
+
+  /* 卡片内首页为图片时(2026-11-26 用户要求):手机端图底渐变透明、
+     与卡片背景色融合(亮底 #f5f5f3/暗底 #000);已有专属渐变或滚动
+     溶解的(--fade 空气炸锅/--lighter mini打火机)不重复叠加 */
+  .lightbox__hero:not(.lightbox__hero--fade):not(.lightbox__hero--lighter) .lightbox__hero-image-wrap::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(48px, 10vh, 88px);
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent 0%, #000000 100%);
+  }
+  .lightbox__hero--light:not(.lightbox__hero--fade):not(.lightbox__hero--lighter) .lightbox__hero-image-wrap::after {
+    background: linear-gradient(to bottom, transparent 0%, #f5f5f3 100%);
+  }
+
   /* 2) 首页 hero 与最底部联系方式页各自单独占一页
      (2026-11-14 用户:<768 时两者均占满一屏);其余 100vh 强制全屏
      区块取消(内容自然随流)。dvh 随移动端地址栏收放,不会跳动 */
   .hero,
   .footer {
     min-height: 100dvh;
+    height: auto;
+  }
+  /* 2026-12-12 用户要求:手机端版权行与其上方横线始终贴页面最底部
+     (height:auto 下 inner 不再自动撑满,改为 flex 撑满 + space-between,
+     版权行钉在 footer 底缘) */
+  .footer {
+    align-items: stretch;
+  }
+  .footer__inner {
+    flex: 1 1 auto;
     height: auto;
   }
 

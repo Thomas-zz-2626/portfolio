@@ -36,6 +36,14 @@ export const getLqip = (src) => {
   return entry?.lqip ? `${OSS}/${rel(entry.lqip)}` : null
 }
 
+/** 返回原图宽高比字符串(如 '2752 / 1536'),供懒加载图挂 aspect-ratio
+    防 CLS(2026-11-18 流刃引言图:未加载时高度 0,加载后撑高把下方视频
+    顶出视口);manifest 条目需带 w/h 字段。 */
+export const getAspect = (src) => {
+  const entry = lookup(src)
+  return entry && entry.w && entry.h ? `${entry.w} / ${entry.h}` : undefined
+}
+
 /** 各上下文的 sizes 表达式。2026-11-15 用户同意「同尺寸 webp」提速
     (github.io 国内 ~123KB/s,灯箱原图单张 45s+):桌面不再强制加载
     PNG/JPG 原图,改为按显示位宽度声明槽位,浏览器取 480~2560w 的

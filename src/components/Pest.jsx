@@ -28,7 +28,9 @@ const Pest = ({ pest }) => {
       <div className="pest__inner">
         {pest.heading && (
           <h3 className="pest__heading" data-reveal>
-            {pest.heading}
+            {/* 2026-11-29 用户要求:标题下同款橙色短横线(与「最终众筹
+               价格」一致) */}
+            <span className="lightbox__intro-title-accent">{pest.heading}</span>
           </h3>
         )}
         <AccordionGallery

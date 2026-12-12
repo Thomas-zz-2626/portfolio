@@ -1,0 +1,224 @@
+/* ── 故事板连续板块(2026-12-03 岩伐用户要求) ──
+   版心 min(1400,vw−48) 居中白底;一条连续曲线(绝对定位 SVG,画在
+   内容之下)按「图1 底中→图2/3→视频4→图5 顶中」串起各块。
+   静态无滚动动效;曲线 stroke #9a9a9a 圆头,形似手绘故事板串线。 */
+
+.storyboard {
+  position: relative;
+  background: #ffffff;
+  padding: clamp(24px, 4vh, 48px) 0 clamp(48px, 8vh, 96px);
+}
+
+.storyboard__inner {
+  position: relative;
+  z-index: 1; /* 内容压在曲线之上 */
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.storyboard__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.storyboard__line path {
+  fill: none;
+  stroke: var(--accent, #d4783b); /* 2026-12-03 用户要求:曲线改橙色 */
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* 拉伸时不改变线宽 */
+}
+
+.storyboard__fig {
+  margin: 0;
+}
+
+.storyboard__fig--1 {
+  position: relative;
+  /* 2026-12-03 用户改:保持原比例放大,左贴版心左、右略超版心中线,
+     整体占版心左边三分之二 */
+  width: 66.67%;
+}
+
+/* SKETCH 小标题:图1 外部左上角 */
+.storyboard__label {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: clamp(8px, 1.5vh, 16px);
+  /* 2026-12-03 用户要求:小标题用规定的中文字体=苹方(含数字,
+     不再走 Montserrat 混排) */
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.24em;
+  color: #555555;
+}
+
+.storyboard__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px; /* 全站图片圆角 */
+  /* 2026-12-03 用户要求:每张图底部阴影,视觉浮起、凸显主体 */
+  box-shadow: 0 18px 40px rgba(23, 23, 23, 0.16), 0 4px 12px rgba(23, 23, 23, 0.08);
+}
+
+/* 图2/图3 整体(2026-12-03 用户改):竖向排列、两张都放大,右边
+   贴版心右边,图片占版心右边三分之二;图间留一条小缝 */
+.storyboard__row2 {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vw, 12px);
+  width: 66.67%;
+  /* 2026-12-03 用户改:各块间距统一(图1→图2 = 图3→视频4 =
+     视频4→图5),并整体再加大;曲线弧度更顺畅 */
+  margin: clamp(152px, 21vh, 232px) 0 0 33.33%;
+}
+
+.storyboard__row2 .storyboard__fig {
+  position: relative;
+}
+
+/* 图2 右上角小标题(2026-12-03 用户要求) */
+.storyboard__label--right {
+  left: auto;
+  right: 0;
+}
+
+/* 图2/图3 居中左边小标题(2026-12-03 用户要求):图片左侧外、
+   垂直居中,右对齐留出间距 */
+.storyboard__label--side {
+  left: auto;
+  right: 100%;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  margin: 0 clamp(16px, 2vw, 32px) 0 0;
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+}
+
+/* 视频4:左下位置,循环播放;左上角小标题(2026-12-03 用户要求) */
+.storyboard__fig--video {
+  position: relative;
+  width: 45%;
+  margin: clamp(152px, 21vh, 232px) 0 0 10%;
+}
+
+.storyboard__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9; /* 视频 1280×720,防 CLS */
+  border-radius: 8px;
+  background: #000000;
+  /* 2026-12-03 用户要求:视频也加底部阴影 */
+  box-shadow: 0 18px 40px rgba(23, 23, 23, 0.16), 0 4px 12px rgba(23, 23, 23, 0.08);
+}
+
+/* 图5:版心全宽;右上角小标题(2026-12-03 用户要求);
+   与上一块间距统一加大(2026-12-03) */
+.storyboard__fig--5 {
+  position: relative;
+  margin-top: clamp(152px, 21vh, 232px);
+}
+
+/* 图6/图7(2026-12-03 用户要求):左右排布,图6 贴版心左、图7 贴
+   版心右(各 flex:1 自然两端贴齐),带与上方各块统一的间距;各自图下
+   居中小标题+小字 */
+.storyboard__pair {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(152px, 21vh, 232px);
+}
+
+.storyboard__fig--pair {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 图下居中小标题:与故事板小标题同字体(苹方),居中 */
+.storyboard__cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(20px, 3vh, 36px);
+  text-align: center;
+}
+
+.storyboard__cap-title {
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.24em;
+  text-indent: 0.24em; /* 抵消末字后的字距,视觉居中 */
+  color: #555555;
+}
+
+.storyboard__cap-note {
+  margin-top: clamp(10px, 1.6vh, 18px);
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  color: #6b6b6b;
+}
+
+/* CMF 居中大标题(2026-12-03 用户要求):与上方板块统一间距,下方
+   离图8 近一点;同全站大标题字体 */
+.storyboard__heading {
+  margin: clamp(152px, 21vh, 232px) 0 clamp(40px, 6vh, 72px);
+  text-align: center;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: #171717;
+}
+
+/* 图8(2026-12-03 用户要求):版心全宽,不带底部阴影 */
+.storyboard__fig--8 {
+  margin: 0;
+}
+
+.storyboard__fig--8 .storyboard__img {
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .storyboard__row2 {
+    gap: clamp(4px, 1.5vw, 8px);
+  }
+
+  /* 手机:图6/图7 上下堆叠,各占整行 */
+  .storyboard__pair {
+    flex-direction: column;
+    gap: clamp(32px, 6vh, 56px);
+  }
+
+  /* 2026-12-12 用户要求:图2/图3 左侧外部小标题在手机上溢出页面
+     (left<0),改放到对应图片上方(与 SKETCH 小标题同款位),字号
+     适当缩小,保证全部字在页面内 */
+  .storyboard__row2 {
+    gap: clamp(48px, 8vh, 72px);
+  }
+  .storyboard__label--side {
+    right: auto;
+    top: auto;
+    bottom: 100%;
+    transform: none;
+    margin: 0 0 clamp(8px, 1.5vh, 16px);
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+}

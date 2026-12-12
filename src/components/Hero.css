@@ -24,7 +24,9 @@
 
 .hero__inner {
   max-width: var(--max-width);
-  margin: -4vh auto 0;
+  /* 2026-12-06 用户要求:去掉 kicker 后主标题在页面垂直居中
+     (去掉原来的 -4vh 上移偏移) */
+  margin: 0 auto;
   padding: 0 80px;
   width: 100%;
   text-align: center;

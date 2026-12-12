@@ -61,10 +61,10 @@
   --font-mono: 'SF Mono', 'Cascadia Code', Consolas, monospace;
   --fs-title: clamp(14px, 2.8vw, 36px); /* 标题档 */
   --fs-body: 16px;                      /* 普通字档 */
-  --fs-small: 15px;                     /* 小字档(2026-10-22 用户要求放大:13→15) */
+  --fs-small: 18px;                     /* 小字档(2026-10-22 13→15;2026-11-29 15→17;2026-12-06 17→18) */
   --fw-title: 900;                      /* PingFang Heavy / Montserrat 900 */
   --fw-body: 400;                       /* PingFang Regular */
-  --fw-small: 300;                      /* PingFang Light */
+  --fw-small: 400;                      /* PingFang Regular(2026-12-06 用户:18px 黑字在白底太细,小字档 300→400) */
 
   /* Spacing */
   --max-width: 1700px;

@@ -77,6 +77,9 @@ function RelatedCarousel({ projects, initialIndex = 0, onSelect, label = '浏览
       const edge = loop ? Math.min(1, Math.max(0, count / 2 - distance)) : 1
       card.style.opacity = String(Math.max(0, 1 - fade * distance) * edge)
       card.style.zIndex = String(100 - Math.round(distance))
+      /* 2026-12-04 用户要求:最左/最右的卡片向两侧虚化一点点——距离
+         ≥2 的边缘卡片加轻微模糊(reduced-motion 不加,保持完整可读) */
+      card.style.filter = !reduced && distance >= 2 ? 'blur(3px)' : 'none'
 
       if (reduced) {
         // Flat, readable rack — lateral offset only, no tilt or recession.

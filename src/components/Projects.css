@@ -166,6 +166,24 @@
   background: var(--border-light);
 }
 
+/* 2026-12-06 用户要求:首页卡片图右下角的小图(K)——卡片图内部
+   右下角,与右/下边留间隙,图稍大 */
+.projects__card-badge {
+  position: absolute;
+  right: clamp(10px, 1.4vw, 16px);
+  bottom: clamp(10px, 1.4vw, 16px);
+  width: clamp(36px, 4.5vw, 56px);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 2026-12-06 用户要求:可编辑家具用宽幅图 s(1853×407),同样位置、
+   宽度按宽幅比例加大,视觉体量与 K 接近 */
+.projects__card-badge--wide {
+  width: clamp(88px, 9vw, 130px);
+}
+
 .projects__card-img {
   width: 100%;
   height: 100%;

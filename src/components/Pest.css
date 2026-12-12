@@ -6,6 +6,9 @@
 
 .pest {
   background: var(--surface);
+  /* 2026-12-06 用户要求:「书写工具行业宏观背景分析」大标题与上面
+     板块的间隙大一点(原仅上方 research 的 48px 底距) */
+  padding-top: clamp(64px, 10vh, 120px);
 }
 
 .pest__inner {

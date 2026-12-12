@@ -60,13 +60,15 @@
 .swr__frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9; /* 与「最终呈现」堆叠卡同款画幅(钢笔式毛笔 finalGrid) */
+  aspect-ratio: 3 / 4; /* 2026-12-06 用户要求:打火机首板块图片改 3:4 */
   border-radius: 8px; /* 全站图片圆角 8px */
   overflow: hidden;
   background: #000;
-  /* 矮视口兜底:图卡高度不超出视口上下留白之外 */
+  /* 矮视口兜底:图卡高度不超出视口上下留白之外;宽度同步按 3:4 收缩,
+     保证矮视口下画幅比例仍是 3:4(2026-12-06) */
   max-height: calc(100vh - 160px);
   max-height: calc(100svh - 160px);
+  max-width: calc((100svh - 160px) * 3 / 4);
   box-shadow: 0 18px 48px rgba(23, 23, 23, 0.16);
 }
 
@@ -85,7 +87,7 @@
   bottom: 12px;
   z-index: 2;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.92);
   background: rgba(0, 0, 0, 0.38);
@@ -110,7 +112,7 @@
 
 .swr__card {
   margin: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4; /* 2026-12-06 用户要求:打火机首板块图片改 3:4 */
   border-radius: 8px;
   overflow: hidden;
   background: #000;
@@ -189,6 +191,25 @@
   }
 }
 
+/* ── 手机端图文分段堆叠(2026-11-26 用户要求):大段文字拆成四小段、
+   每张图下方放一小段;无「滚动阅读」与橙色进度条;电脑网页端不变 ── */
+.swr__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 5vh, 40px);
+  padding: 24px;
+}
+.swr__mobile-text {
+  margin: clamp(10px, 2vh, 16px) 0 0;
+  font-family: var(--font);
+  font-size: clamp(16px, 4.5vw, 18px);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.92);
+  text-indent: 2em; /* 与桌面段落一致:首行空两格 */
+}
+
 /* ── 手机 <640:长文不塞进 100svh 面板——图区吸附在视口顶部,
    文字自然流动、从其下方滚过,每个词都在可见区域内渐显;
    进度由文字块进入/离开视口映射(JSX 里 OFFSET_FLOW)。 ── */
@@ -215,7 +236,7 @@
   }
 
   .swr__heading {
-    font-size: clamp(17px, 4.8vw, 19px);
+    font-size: clamp(18px, 4.8vw, 19px);
     line-height: 1.65;
   }
 

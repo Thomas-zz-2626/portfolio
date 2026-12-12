@@ -30,8 +30,10 @@ function ShellScene() {
       {/* 标题板块:50vh 白底静态居中(标题 + 细横线 + 小字);
           标题→横线 = 横线→小字 同间距 */}
       <section className="lightbox__shell-pitch">
-        <h2 className="lightbox__shell-title">承托光源的外壳</h2>
-        <span className="lightbox__shell-divider" aria-hidden="true" />
+        {/* 2026-11-29 用户要求:黑色细横线去掉,标题下改橙色短横线 */}
+        <h2 className="lightbox__shell-title">
+          <span className="lightbox__intro-title-accent">承托光源的外壳</span>
+        </h2>
         <p className="lightbox__shell-sub">氚管是玻璃做的，挂在钥匙串上天天被钥匙砸、被硬币磨、被汗水泡、被雨淋 ——玻璃不碎的前提，是外壳先扛住。</p>
       </section>
       {/* 静态产品图:1-1 原图居中、不贴左右边缘、max-width 1400 封顶 */}
@@ -56,8 +58,10 @@ function PurposeHalfPage() {
   return (
     <section className="lightbox__purpose">
       <div className="lightbox__purpose-inner">
-        <h2 className="lightbox__purpose-title">设计目的</h2>
-        <span className="lightbox__purpose-divider" aria-hidden="true" />
+        {/* 2026-11-29 用户要求:黑色细横线去掉,标题下改橙色短横线 */}
+        <h2 className="lightbox__purpose-title">
+          <span className="lightbox__intro-title-accent">设计目的</span>
+        </h2>
         <p
           className={`lightbox__purpose-text${revealed ? ' lightbox__purpose-text--revealed' : ''}`}
           role="button"

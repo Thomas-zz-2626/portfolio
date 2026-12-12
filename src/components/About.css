@@ -117,6 +117,15 @@
               transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+/* 教育背景段落下方的图 123(2026-12-12 用户要求):左对齐、与文字
+   左边对齐;宽度上限 640,手机随内容宽度自适应 */
+.about__panel-extra-img {
+  display: block;
+  width: min(100%, 640px);
+  height: auto;
+  margin-top: clamp(16px, 2.5vh, 24px);
+}
+
 .about__greeting {
   font-family: var(--font);
   font-size: var(--fs-body);

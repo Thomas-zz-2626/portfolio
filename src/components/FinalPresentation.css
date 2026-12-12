@@ -40,6 +40,24 @@
   height: auto;
   aspect-ratio: 2752 / 1536;
 }
+/* 图4(2026-11-29 用户要求):图上左边二分之一居中处叠大标题
+   「短坠设计，干净利落」+橙色短横线(标题中心=图宽 25%) */
+.finalpres__figure--4 {
+  position: relative;
+}
+.finalpres__fig4-title {
+  position: absolute;
+  left: 25%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
 /* ── 白底区(2026-10-22 用户要求):4.png 下方整体白底 ──
    顶 padding = 与 4.png 的距离(白);底 padding = 小字下白留白呼吸。
    用 padding 不用 margin:margin 会从无 padding/border 的父级塌陷
@@ -124,6 +142,11 @@
   margin: 0;
   display: flow-root; /* BFC:防边距塌陷出白区露黑底 */
 }
+/* 图10(2026-11-29 用户要求):与上方四宫格(5-3/5-4)的间隙 =
+   四宫格内部间隙 clamp(8px,1.5vw,16px) */
+.finalpres__placeholder--10 {
+  margin-top: clamp(8px, 1.5vw, 16px);
+}
 .finalpres__placeholder img {
   display: block;
   width: min(1400px, calc(100vw - 48px));
@@ -188,6 +211,14 @@
    四档同布局、静态无动效 */
 .finalpres__placeholder--15 {
   margin: clamp(24px, 4vh, 48px) 0 0;
+}
+/* 图17(2026-11-29 用户要求):14 四宫格下的「最终众筹价格」标题
+   上距空几行;图17 版心宽、按原画幅 1979/958 防 CLS */
+.finalpres__price-title--17 {
+  margin-top: clamp(64px, 9vh, 120px);
+}
+.finalpres__placeholder--17 img {
+  aspect-ratio: 1979 / 958;
 }
 .finalpres__placeholder--15 img {
   width: 100%;
@@ -258,9 +289,11 @@
 }
 .finalpres__gen2-title {
   position: absolute;
-  left: clamp(24px, 5vw, 80px);
+  /* 2026-11-29 用户要求:放在页面左边二分之一居中位置
+     (标题中心=页面 25% 处) */
+  left: 25%;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   margin: 0;
   font-family: var(--font);
   font-size: var(--fs-title); /* 全站大标题统一钢笔式毛笔同款(2026-11-15) */
@@ -280,7 +313,8 @@
    showcase 完全一致(var(--fs-title) / var(--fs-small)) */
 .finalpres__showcase {
   width: min(1400px, calc(100vw - 48px));
-  margin: clamp(24px, 4vh, 48px) auto 0;
+  /* 2026-11-29 用户要求:与上方视频11 的间隙大一点(原 24-48px) */
+  margin: clamp(48px, 8vh, 96px) auto 0;
 }
 .finalpres__showcase-title {
   margin: 0 0 clamp(32px, 5vh, 56px);

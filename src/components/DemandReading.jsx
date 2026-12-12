@@ -14,7 +14,10 @@ export default function DemandReading() {
   const lqip = getLqip(DEMAND_IMAGE)
   return (
     <section className="demand">
-      <h2 className="demand__title">使用人群差异化需求解读</h2>
+      <h2 className="demand__title">
+        {/* 2026-11-29 用户要求:标题下同款橙色短横线 */}
+        <span className="lightbox__intro-title-accent">使用人群差异化需求解读</span>
+      </h2>
       <figure className="demand__figure">
         <img
           src={DEMAND_IMAGE}

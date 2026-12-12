@@ -146,7 +146,13 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-.footer__copy-btn--copied {
+/* 2026-12-12 修复:手机触屏点击后 sticky :hover 一直挂住,
+   :hover(0,2,0) 优先级高于 --copied(0,1,0) → 复制后显示灰色;
+   这里把 --copied 与 hover/active 组合,复制态压过所有悬停/按压态,
+   点击后橙色、2s 后自动恢复(与桌面端一致) */
+.footer__copy-btn--copied,
+.footer__copy-btn--copied:hover,
+.footer__copy-btn--copied:active {
   border-color: var(--accent);
   color: var(--accent);
   background: rgba(212, 120, 59, 0.15);

@@ -110,19 +110,22 @@
   font-weight: var(--fw-small);
   line-height: 1.8;
   color: #9ca3af;
+  white-space: pre-line; /* 2026-11-29 用户要求:段落内换行按用户换行方式显示 */
 }
 .lightbox__chartcard-note p + p {
   margin-top: 0.8em;
 }
 .lightbox__chartcard-note--big {
   margin-top: clamp(12px, 2vh, 20px);
+  text-align: center; /* 2026-11-29 用户要求:氚管说明段居中对齐 */
 }
-/* 氚管灯:第一段普通字档(全站正文统一字号),第二段保持小字(与上两卡一致) */
-.lightbox__chartcard-note--big > p:first-child {
-  font-size: var(--fs-body);
+/* 氚管灯:两段颜色统一为原下面那一段的颜色(#9ca3af);
+   2026-12-06 用户要求:两段字号一样,都是第一段的字号(18px) */
+.lightbox__chartcard-note--big > p {
+  font-size: 18px;
   font-weight: var(--fw-body);
   line-height: 1.9;
-  color: #d1d5db;
+  color: #9ca3af;
 }
 
 /* reduced-motion:卡片直接完整呈现,无上移无淡入;图表仍按需初始化 */

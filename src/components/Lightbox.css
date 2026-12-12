@@ -481,19 +481,39 @@
   --hero-rise: clamp(16px, 2vw, 32px);
 }
 
+/* 2026-12-06 用户要求:mini打火机首图页面宽度、全档左右贴边
+   (此前 hero-image-box 被岩伐缩窄到 92%,mini打火机也受影响) */
+.lightbox__hero--lighter .lightbox__hero-image-box {
+  width: 100%;
+}
+
+/* 2026-12-06 用户要求:空气炸锅首图同样页面宽度、全档左右贴边 */
+.lightbox__hero--airfryer .lightbox__hero-image-box {
+  width: 100%;
+}
+
+/* 2026-12-06 修复:矮视口下首图(1.792 画幅)高度超过 100svh 的
+   hero-img 区,底部手部影像溢出伸入下方四行字区域、透过透明 meta
+   透出残影——把媒体容器裁到 hero-img 范围(overflow hidden),溢出
+   部分不再进入信息区块 */
+.lightbox__hero--lighter .lightbox__hero-img {
+  overflow: hidden;
+}
+
 .lightbox__hero--lighter .lightbox__hero-image {
   aspect-ratio: 2752 / 1536;
   animation: heroRiseIn 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* hero 图底部渐变黑:照片底边柔和融入下方黑色板块(meta/swr 黑底),
-   渐变只覆盖底部约 45%,tagline 中上区域不受影响(2026-10-22) */
+/* hero 图底部渐变黑(2026-10-22 初版;2026-11-26 用户要求加强):
+   照片底边柔和融入下方黑色板块(meta/swr 黑底),渐变只覆盖底部,
+   tagline 中上区域不受影响 */
 .lightbox__hero--lighter .lightbox__hero-image-wrap::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 80%, #000 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.55) 70%, #000 100%);
   pointer-events: none;
 }
 
@@ -525,6 +545,13 @@
 .lightbox__hero--lighter .lightbox__hero-tagline--right {
   opacity: 0;
   animation: heroTaglineFadeIn 0.8s ease 0.9s both;
+  /* 2026-11-26 用户要求:标语在最顶层,盖过底部渐变 */
+  z-index: 2;
+  /* 2026-11-29 用户要求:标语放在页面右边二分之一的居中位置
+     (标语中心 = 页面 75% 处);仅 mini打火机,其他卡片 --right 不变 */
+  right: auto;
+  left: 75%;
+  transform: translate(-50%, -50%);
 }
 
 /* ── Tagline base ── */
@@ -634,6 +661,72 @@
   padding: 40px 80px 100px;
   max-width: 1400px; /* 卡片内版心统一 1400(2026-10-21 用户规则:主页 1700 / 卡片内 1400) */
   margin: 0 auto;
+}
+/* 2026-12-03 夹爪笔:首图以下区域背景全部白色——meta 块拉通全宽白底
+   (内容仍版心居中) */
+.lightbox__meta--white {
+  width: 100%;
+  max-width: none;
+  background: #ffffff;
+}
+/* 2026-12-11 用户要求(戒指):四行字下方居中小标题 soon,黑色背景;
+   背景占上下三分之一页面(100svh/3),soon 在带内居中 */
+.lightbox__soon {
+  background: #000000;
+  height: calc(100svh / 3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox__soon-text {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.24em;
+  text-indent: 0.24em; /* 抵消末字后的字距,视觉居中 */
+  color: #ffffff;
+}
+/* 2026-12-11 用户要求(空气炸锅):居中小标题(白底黑字) */
+.lightbox__small-heading {
+  background: #ffffff;
+  padding: clamp(32px, 6vh, 56px) 24px;
+  text-align: center;
+}
+/* 2026-12-11 用户要求(萃茶机):大标题下的小标题紧贴大标题,
+   且小标题与下图间隙也收小 */
+.lightbox__furn-oak-heading + .lightbox__small-heading {
+  padding-top: clamp(4px, 1vh, 12px);
+}
+.lightbox__small-heading--tight {
+  padding-bottom: clamp(8px, 2vh, 24px);
+}
+.lightbox__small-heading-text {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.24em;
+  text-indent: 0.24em; /* 抵消末字后的字距,视觉居中 */
+  color: #171717;
+}
+/* 2026-12-11 用户要求(空气炸锅):图4 下小字描述,视觉居中对齐;
+   同日:容器加宽到 1100px,保证第二段两行写完不折成三行 */
+.lightbox__product-note-center {
+  margin: 0 auto;
+  max-width: 1100px;
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  text-align: center;
+  color: #6b6b6b;
+}
+/* 2026-12-03 岩伐:四行字与首图、下方板块的距离都大一点 */
+.lightbox__meta--airy {
+  padding-top: clamp(64px, 10vh, 128px);
+  padding-bottom: clamp(120px, 14vh, 168px);
 }
 
 /* ── Opening statement — 开场白叠放在全幅大图上端 + 上下渐变蒙版 ──
@@ -999,6 +1092,19 @@
   margin-bottom: 24px;
 }
 
+/* 2026-12-06 用户要求:这句话放一行不换行(钢笔式毛笔第一段 caption) */
+.lightbox__insight-caption--nowrap {
+  white-space: nowrap;
+  max-width: none;
+}
+
+@media (max-width: 767px) {
+  /* 手机:窄屏仍允许换行,避免溢出页面 */
+  .lightbox__insight-caption--nowrap {
+    white-space: normal;
+  }
+}
+
 /* ── Layout: stacked (default) — text above, full-width images below ── */
 
 /* ── Layout: side — text left, image group right; side-reverse mirrors it ── */
@@ -1149,11 +1255,13 @@
 }
 
 .lightbox__goal-text {
-  max-width: 780px;
+  max-width: min(1250px, 100%);
   margin: 44px auto 0;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-body);
-  line-height: 2;
+  /* 2026-12-06 用户要求:字号改为小标题档、按用户换行格式分行 */
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.9;
+  white-space: pre-line;
   color: var(--text-primary);
 }
 
@@ -1201,9 +1309,23 @@
   position: relative;
   background: #f3f3f1;
   padding: 0;
+  /* 2026-12-11 用户要求:背景图板块上移,靠近上方
+     「如何设计一款更安静、更安全的擦窗机?」标题 */
+  margin-top: calc(-1 * clamp(64px, 10vh, 128px));
   /* 底部渐变带高:图 11 的视觉消失线 = 板块底缘 − 此值(渐变带把图片
      底部遮住淡入白色页脚),展开圆钮的圆心钉在这条线上 */
   --process-fade: 48px;
+  /* 2026-12-11 用户要求:点击展开后整块平滑收起(不闪不卡),
+     与下方槽位展开同步,内容流畅上移衔接大标题 */
+  max-height: 4000px;
+  transition: max-height 0.65s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.4s ease;
+}
+.lightbox__process--collapsed {
+  max-height: 0;
+  opacity: 0;
+  /* 收起态才裁剪:静止时保持 overflow 可见,悬在底缘外的展开按钮
+     与文字才不会被裁掉(2026-12-11 修复「展开显示完整过程」被裁) */
+  overflow: hidden;
 }
 
 .lightbox__process::after {
@@ -1222,6 +1344,23 @@
   max-width: 1400px; /* 卡片内版心统一 1400(2026-10-21 用户规则:主页 1700 / 卡片内 1400) */
   margin: 0 auto;
   padding: 0 80px;
+}
+/* 2026-12-11 用户要求:展开后的图4/图5 为版心宽度(min(1400,vw−48),
+   贴版心两缘;仅展开槽位,背景板块仍保持 80px 内缩) */
+.lightbox__process-slots .lightbox__process-inner {
+  width: calc(100vw - 48px);
+  padding: 0;
+}
+/* 2026-12-11 用户要求:展开后图4/5/6/7 之间的间隙加大一点
+   (图5→图6、图6→小字原为 0 间隙,统一加大为同档间距) */
+.lightbox__process-slots .lightbox__process-slot + .lightbox__process-slot {
+  margin-top: clamp(32px, 5vh, 64px);
+}
+.lightbox__process-slots > .lightbox__intro-figure:first-of-type {
+  margin-top: clamp(32px, 5vh, 64px);
+}
+.lightbox__process-slots > .lightbox__product {
+  padding-top: clamp(32px, 5vh, 64px);
 }
 
 .lightbox__process-img-wrap {
@@ -1346,6 +1485,12 @@
   .lightbox__process-slots {
     transition: none;
   }
+  .lightbox__process {
+    transition: none;
+  }
+  .lightbox__first--enter img {
+    animation: none;
+  }
 }
 
 /* ── 卡片首图(2026-10-27 用户要求):全屏贴边,左右贴网页左右、无圆角,
@@ -1362,12 +1507,171 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3840 / 2159; /* 原图 3840×2159,防 CLS */
+  aspect-ratio: var(--first-ar, 3840 / 2159); /* 默认擦窗机原图 3840×2159,防 CLS;
+    他图用 firstAspect 数据字段传入(2026-11-18 流刃 2528/1686) */
+}
+/* 首图入场(2026-11-19 用户要求,流刃仿岩伐 heroImageFadeIn):打开卡片
+   时逐渐出现(透明度渐入+0.96→1 微放大,纯 transform/opacity 无重排) */
+.lightbox__first--enter img {
+  animation: heroImageFadeIn 0.8s ease both;
 }
 /* 首图媒体容器(2026-11-07):溶解蒙版包住图+四行字,滚动离开时一起
    虚化(仿空气炸锅 heroFade);relative 为遮罩/四行字提供定位上下文 */
 .lightbox__first-media {
   position: relative;
+}
+/* 首图左二分之一居中标题(2026-11-22 可编辑家具用户要求):叠在首图上、
+   占左半宽、横竖居中;手机(<768)改全宽居中;随首图溶解一起滚走
+   (在 media 内,不参与滚动触发 reveal) */
+.lightbox__first-title {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 50%;
+  transform: translateY(-50%);
+  padding: 0 clamp(16px, 3vw, 40px);
+  text-align: center;
+  font-family: var(--font);
+  font-size: clamp(22px, 2.8vw, 44px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: #171717;
+  pointer-events: none;
+}
+/* 2026-12-11 用户要求(擦窗机器人):首图页面左边三分之一居中 */
+.lightbox__first-title--third {
+  width: 33.333%;
+}
+/* 2026-12-03 用户要求:首页保持只有一页,首图下移后多出的部分
+   直接裁掉(hero 裁切仅岩伐);去掉 hero-img 自带 20vh 底部预留,
+   使首页严格 = 一屏 */
+.lightbox__hero--rock {
+  overflow: hidden;
+}
+.lightbox__hero--rock .lightbox__hero-img {
+  padding-bottom: 0;
+}
+/* 首图内底部居中大标题(2026-12-03 岩伐):叠在首图内部下缘居中,
+   首图渐现完成后延迟淡入;深色字(首图为白底产品图) */
+.lightbox__hero-image-box {
+  position: relative;
+  width: 100%;
+  flex: none;
+  /* 2026-12-03 用户改:首图000 换新图后改为页面宽度——全档通栏
+     贴边(此前 74% 缩小版作废);多出首页的部分仍由 --rock overflow
+     直接裁掉;同日再改:页面宽度基础上稍微缩小一点(100%→92%) */
+  width: 92%;
+}
+.lightbox__hero-big-title {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  color: #171717;
+  pointer-events: none;
+}
+/* 2026-12-03 用户改:「利刃出鞘」拆两段——利刃先出、出鞘后出,
+   依次=图片→利刃→出鞘;同日三改:两词在首页上下居中,利刃在
+   左边三分之一居中位置的中间、出鞘在右边三分之一居中位置的中间 */
+.lightbox__hero-big-title-part {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 33.333%;
+  text-align: center;
+  opacity: 0;
+  animation: heroTaglineFadeIn 0.8s ease both;
+}
+.lightbox__hero-big-title-part:nth-child(1) {
+  left: 0;
+  animation-delay: 0.9s; /* 图片渐现(0.8s)完成后出 */
+}
+.lightbox__hero-big-title-part:nth-child(2) {
+  right: 0;
+  animation-delay: 1.7s; /* 利刃(0.9s+0.8s)完成后再出 */
+}
+/* 2026-12-11 空气炸锅:单个大标题——页面左边二分之一内居中
+   (nth-child(1) 的 0.9s 延迟淡入自动生效) */
+.lightbox__hero-big-title-part--half {
+  width: 50%;
+  text-align: center;
+}
+/* 2026-12-03 用户要求(陀螺灯):点进卡片后首图先渐现完成,标题随后
+   渐变出现——复用 heroTaglineFadeIn(0.8s,延迟 0.9s);同日再改:
+   标题往上移动一点(垂直中心 50%→45%) */
+.lightbox__first--enter .lightbox__first-title {
+  opacity: 0;
+  top: 45%;
+  /* 2026-12-03 用户再改:再往左移动一点 */
+  transform: translate(-6%, -50%);
+  animation: heroTaglineFadeIn 0.8s ease 0.9s both;
+}
+/* 2026-12-11 擦窗机器人:左三分之一标题用同款延迟渐现,但保持原
+   居中位置(不继承岩伐的 45%/-6% 偏移) */
+.lightbox__first--enter .lightbox__first-title--third {
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media (max-width: 767px) {
+  .lightbox__first-title {
+    width: 100%;
+    font-size: clamp(18px, 5.6vw, 26px);
+  }
+  /* 可编辑家具(2026-11-26 用户要求):手机端首图标题、四行字依次
+     放在首图下方(标题居中,四行字居中),不再叠在图上 */
+  .lightbox__first--meta-dark .lightbox__first-title {
+    position: static;
+    transform: none;
+    padding: 20px 24px 0;
+  }
+  .lightbox__first--meta-dark .lightbox__first-meta-pin {
+    position: static;
+    height: auto;
+    padding: 16px 24px 24px;
+  }
+  .lightbox__first--meta-dark .lightbox__first-meta-pin .lightbox__meta--overlay-inline {
+    position: static;
+    padding: 0;
+  }
+  .lightbox__first--meta-dark .lightbox__meta--overlay-inline .lightbox__meta-rows {
+    width: -webkit-fit-content;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  /* 2026-11-26 用户要求:滚动溶解只作用于首图,标题与四行字保持
+     不透明——蒙版从整个 media 移到图(figure)上,整节白色渐变带摘除
+     (mask 透出下方白色内容区已足够) */
+  .lightbox__first--fade.lightbox__first--meta-dark.is-dissolving::before {
+    display: none;
+  }
+  .lightbox__first--fade.lightbox__first--meta-dark.is-dissolving .lightbox__first-media {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .lightbox__first--fade.lightbox__first--meta-dark.is-dissolving .lightbox__first-figure {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - var(--first-fade-h)),
+      rgba(0, 0, 0, 0.94) calc(100% - var(--first-fade-h) * 0.85),
+      rgba(0, 0, 0, 0.78) calc(100% - var(--first-fade-h) * 0.7),
+      rgba(0, 0, 0, 0.5) calc(100% - var(--first-fade-h) * 0.5),
+      rgba(0, 0, 0, 0.22) calc(100% - var(--first-fade-h) * 0.3),
+      rgba(0, 0, 0, 0.06) calc(100% - var(--first-fade-h) * 0.15),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - var(--first-fade-h)),
+      rgba(0, 0, 0, 0.94) calc(100% - var(--first-fade-h) * 0.85),
+      rgba(0, 0, 0, 0.78) calc(100% - var(--first-fade-h) * 0.7),
+      rgba(0, 0, 0, 0.5) calc(100% - var(--first-fade-h) * 0.5),
+      rgba(0, 0, 0, 0.22) calc(100% - var(--first-fade-h) * 0.3),
+      rgba(0, 0, 0, 0.06) calc(100% - var(--first-fade-h) * 0.15),
+      transparent 100%
+    );
+  }
 }
 /* 2026-11-08 用户要求「首页占满第一页屏幕,下面不要留白」:视口比例比
    16:9 更高(图自然高放不满屏高、下方露出白色调研区)时,首图占满
@@ -1377,24 +1681,26 @@
    (x≈56-72%)作特写构图。16:9 及更宽视口图自然高已≥屏高(无留白、
    超出部分滚动露出),维持自然铺满、不裁切。100svh 永远跟在 100vh
    后面(项目约定)。 */
+/* 100svh 填屏裁切只用于 --fill(擦窗机,构图主体靠右);2026-11-18 流刃
+   首图构图居中,自然比例显示,不裁切(渐变溶解效果与 fill 无关) */
 @media (max-aspect-ratio: 16/9) {
-  .lightbox__first-media {
+  .lightbox__first--fill .lightbox__first-media {
     height: 100vh;
     height: 100svh;
   }
   /* img 的 height:100% 要包含块有确定高度才解析——figure 默认 auto,
      不设会把 100% 解析成 auto 落回自然高(手机实测 219px/844px) */
-  .lightbox__first-figure {
+  .lightbox__first--fill .lightbox__first-figure {
     height: 100%;
   }
-  .lightbox__first-media img {
+  .lightbox__first--fill .lightbox__first-media img {
     height: 100%;
     object-fit: cover;
     object-position: 100% 50%;
   }
 }
 @media (max-aspect-ratio: 16/9) and (max-width: 1023px) {
-  .lightbox__first-media img {
+  .lightbox__first--fill .lightbox__first-media img {
     object-position: 70% 50%;
   }
 }
@@ -1479,6 +1785,55 @@
   bottom: 0;
   height: 0;
 }
+/* 首图右下角 Kickstarter 链接图(2026-11-26 用户要求,流刃/影刃):
+   右下角横向条幅 + 箭头,点击跳转众筹页;压过图底渐变/溶解带 */
+.lightbox__first-ks {
+  position: absolute;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vh, 32px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+.lightbox__first-ks img {
+  display: block;
+  width: clamp(120px, 16vw, 240px);
+  height: auto;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+}
+.lightbox__first-ks-arrow {
+  color: #ffffff;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
+}
+@media (max-width: 767px) {
+  .lightbox__first-ks img {
+    width: clamp(90px, 30vw, 140px);
+  }
+  .lightbox__first-ks {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+/* 首图下四行字+Kickstarter(2026-11-26 用户要求):电脑端=版心行,
+   四行字贴版心左、图等比例贴版心右(复用 standalone --with-image
+   布局与箭头);手机端(同日要求)=四行字居中、Kickstarter 图在四行
+   字下方居中(与钢笔式毛笔同款堆叠);叠在首图内的四行字+图对
+   这些卡片全档隐藏 */
+.lightbox__first-below-meta {
+  padding-top: clamp(24px, 4vh, 40px);
+}
+.lightbox__first-below-meta--dark {
+  color: #ffffff;
+}
+.lightbox__first-below-meta--dark .lightbox__meta-row {
+  opacity: 0.75;
+}
+.lightbox__first--below .lightbox__first-meta-pin,
+.lightbox__first--below .lightbox__first-ks {
+  display: none;
+}
 .lightbox__first-media .lightbox__meta--overlay-inline {
   position: absolute;
   bottom: 0;
@@ -1506,6 +1861,24 @@
 .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-label {
   min-width: 36px;
 }
+/* 2026-11-18 流刃(--meta-white):深色首图上四行字改白,行透明度 0.5→1
+   (0.5 白在深色底上等效灰,失去"白色字体"的观感);机器人卡保持灰 0.5 */
+.lightbox__first--meta-white .lightbox__meta--overlay-inline .lightbox__meta-label,
+.lightbox__first--meta-white .lightbox__meta--overlay-inline .lightbox__meta-value {
+  color: #ffffff;
+}
+.lightbox__first--meta-white .lightbox__meta--overlay-inline .lightbox__meta-row {
+  opacity: 1;
+}
+/* 2026-11-19 可编辑家具(--meta-dark):浅色木材质感首图,灰/白对比不足,
+   四行字用深色 #171717、行透明度 1 */
+.lightbox__first--meta-dark .lightbox__meta--overlay-inline .lightbox__meta-label,
+.lightbox__first--meta-dark .lightbox__meta--overlay-inline .lightbox__meta-value {
+  color: #171717;
+}
+.lightbox__first--meta-dark .lightbox__meta--overlay-inline .lightbox__meta-row {
+  opacity: 1;
+}
 @media (max-width: 768px) {
   /* 手机/小平板:四行收成单行,贴图左下角(同空气炸锅 hero 变体) */
   .lightbox__first-media .lightbox__meta--overlay-inline .lightbox__meta-rows {
@@ -1518,6 +1891,1320 @@
   }
   .lightbox__first-media .lightbox__meta--overlay-inline {
     padding: 0 20px 20px;
+  }
+}
+
+/* ── 首图下开场块(2026-11-22 可编辑家具用户要求):居中大标题+
+   两段小字(居中、标准字号、深灰)+空一点间隙+第二个居中大标题;
+   白底与首图溶解终点一致;参与滚动触发 reveal ── */
+.lightbox__furn-opening {
+  padding: clamp(56px, 9vh, 104px) 24px;
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__furn-opening-text {
+  margin: clamp(16px, 2.5vh, 28px) auto 0;
+  max-width: 760px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: #555555;
+}
+.lightbox__furn-opening-text p {
+  margin: 0;
+}
+/* 2026-11-22 用户要求:两段小字之间不留空隙(正常行距即可) */
+.lightbox__furn-opening-title2 {
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: clamp(48px, 7vh, 80px) auto 0;
+  font-family: var(--font);
+  /* 2026-11-22 用户要求:除「设制场」外的字稍小、不粗体 */
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #171717;
+}
+/* 「设制场」保持大标题档 + 下方橙色横线(2026-11-22 用户要求) */
+.lightbox__furn-opening-title2 .lightbox__accent-line {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  text-decoration: underline;
+  text-decoration-color: var(--accent, #d4783b);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+/* 标题2 下方图 111(2026-11-22 用户要求):版心宽度的一半(700 封顶)
+   居中、无圆角 */
+.lightbox__furn-opening-fig {
+  margin: clamp(40px, 6vh, 72px) auto 0;
+  width: min(700px, 100%);
+}
+.lightbox__furn-opening-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+/* 图111 下方居中小字(2026-11-22 用户要求):四段、居中、标准字号、
+   段间无额外空隙(与开场小字一致) */
+.lightbox__furn-opening-note {
+  margin: clamp(24px, 3.5vh, 40px) auto 0;
+  max-width: 760px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: #555555;
+}
+.lightbox__furn-opening-note p {
+  margin: 0;
+}
+
+/* ── 问题剖析(2026-12-03 夹爪笔):白底板块,大标题紧接图1(版心),
+   图1 下四行问题描述居中块内左对齐;文字/图片自带 reveal ── */
+.lightbox__problem {
+  padding: 0 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__problem .lightbox__furn-opening-note {
+  /* 2026-12-03 用户要求:与图1 间隙大一点、字号大一点 */
+  margin: clamp(32px, 5vh, 56px) auto 0;
+  text-align: left;
+  font-size: 18px;
+}
+.lightbox__problem .lightbox__furn-opening-note strong {
+  font-weight: 700; /* 冒号及冒号前四个字加粗(2026-12-03 用户要求) */
+}
+/* 2026-12-03 用户要求:问题描述只有四行,每行不换行直接往后写
+   (桌面加宽行盒+nowrap;手机仍自然换行不溢出) */
+@media (min-width: 768px) {
+  .lightbox__problem .lightbox__furn-opening-note {
+    max-width: 920px;
+  }
+  .lightbox__problem .lightbox__furn-opening-note p {
+    white-space: nowrap;
+  }
+}
+
+/* ── 夹持方案(2026-12-03 夹爪笔):图2 版心宽度+图下居中一段小字,
+   白底固定 ── */
+.lightbox__solution {
+  padding: 0 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__solution .lightbox__furn-opening-note {
+  margin: clamp(16px, 2.5vh, 28px) auto 0;
+}
+/* 大标题:与上方四行字、下方图1 的间隙一样大;≥768 档见下方
+   (与基础 25vh 规则同区、靠后声明以覆盖) */
+.lightbox__problem-heading {
+  padding: clamp(72px, 10vh, 128px) 24px;
+}
+
+/* ── 「1」板块(2026-11-25 可编辑家具用户要求):图2 下居中大标题
+   「1」+居中小标题;空两行/空一行=2/1 个小标题行高(3.8em/1.9em);
+   图贴标题下方、版心宽度(min(1400,vw−48)+圆角 8px) ── */
+.lightbox__furn-section {
+  padding: clamp(48px, 8vh, 96px) 24px;
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__furn-num {
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  line-height: 1.4;
+  color: #171717;
+}
+.lightbox__furn-sub {
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: clamp(12px, 2vh, 24px) auto 0;
+  font-family: var(--font);
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: #171717;
+}
+/* 空两行/空一行(2026-11-25 用户要求):相对小标题字号的行高倍数 */
+.lightbox__furn-sub--gap2 {
+  margin-top: 3.8em;
+}
+.lightbox__furn-sub--gap1 {
+  margin-top: 1.9em;
+}
+/* 大标题档的空两行/空一行(2026-11-25 用户要求):与小标题档视觉
+   一致的绝对间隙 */
+.lightbox__furn-num--gap2 {
+  margin-top: clamp(64px, 9vh, 104px);
+}
+.lightbox__furn-num--gap1 {
+  margin-top: clamp(32px, 4.5vh, 52px);
+}
+.lightbox__furn-section-fig {
+  margin: clamp(12px, 2vh, 20px) auto 0;
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+}
+.lightbox__furn-section-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* ── 产品解读(2026-11-29 用户要求,钢笔式毛笔图6 下):白色背景板块,
+   居中小标题紧贴下方版心宽度图;背景固定,滚动动效只作用于小标题
+   文字与图片 ── */
+.lightbox__product {
+  padding: 0 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+  background: #ffffff;
+}
+/* 2026-12-11 用户要求(空气炸锅):小字描述与上方图5 之间空几行
+   (必须放在 .lightbox__product 基础规则之后,同权重后者胜) */
+.lightbox__product--spaced-top {
+  padding-top: clamp(48px, 8vh, 96px);
+}
+/* 图6-0(2026-11-29 用户要求):图6 与「产品解读」之间,版心宽度、
+   外缘轻微阴影浮起感、与上下均留一定间隙;背景固定 */
+.lightbox__product0 {
+  /* 2026-11-29 用户要求:图6-0 与下面「产品解读」标题间隙再小一点
+     (上间隙=与图6 保持 4vh,下间隙收窄) */
+  padding: clamp(24px, 4vh, 48px) 24px clamp(12px, 2vh, 20px);
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__product0-fig {
+  margin: 0 auto;
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(23, 23, 23, 0.16), 0 4px 12px rgba(23, 23, 23, 0.08);
+  /* 2026-11-29 用户要求:外框阴影不被下方「产品解读」标题板块的
+     白色背景遮挡——定位+z-index 让图(含阴影)画在白底之上,
+     标题与图6-0 相对位置不变 */
+  position: relative;
+  z-index: 1;
+}
+.lightbox__product0-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lightbox__product-sub {
+  width: -webkit-fit-content;
+  width: fit-content;
+  /* 2026-11-29 用户要求:此标题紧贴下面的图 */
+  margin: 0 auto clamp(8px, 1.5vh, 16px);
+  font-family: var(--font);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: #171717;
+}
+/* 第二个解读条目标题(2026-11-29 用户要求):与 1. 标题同档字号
+   (共用 product-sub 类),仅与上方图6-1 多一段间隙 */
+.lightbox__product-sub--gap {
+  margin-top: clamp(48px, 8vh, 96px);
+}
+.lightbox__product-fig {
+  margin: 0 auto;
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+}
+/* 产品板块内多图依次排列(2026-12-03 CMF/SKETCH 等):图与图之间
+   留标准间隙 */
+.lightbox__product .lightbox__product-fig + .lightbox__product-fig {
+  margin-top: clamp(24px, 4vh, 48px);
+}
+/* 解读条目标题下的居中小字描述(2026-11-29 用户要求,3.搁笔功能设计):
+   复用 furn 小字档样式,与上方标题、下方图各留小间隙 */
+.lightbox__product .lightbox__furn-opening-note {
+  margin-top: clamp(10px, 2vh, 16px);
+  margin-bottom: clamp(16px, 2.5vh, 24px);
+}
+/* 横滚轮播与「最终众筹价格」之间的图color(2026-11-29 用户要求):
+   版心宽度;上间隙由轮播白底 padding 提供,下间隙由收尾区 padding
+   提供,本板块只负责白底 */
+.lightbox__final-color {
+  padding: 0 24px;
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__product-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 图2/图3 左右并排(2026-12-06 羽毛钢笔):版心宽度,左图贴版心左、
+   右图贴版心右(flex 各半),两图间小间隙;底部阴影视觉浮起 */
+.lightbox__product-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 2.5vw, 36px);
+  margin: 0 auto;
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+}
+
+.lightbox__product-pair-fig {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.lightbox__product-pair-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(23, 23, 23, 0.16), 0 4px 12px rgba(23, 23, 23, 0.08);
+}
+
+/* 图2/图3 居中下方小字描述(2026-12-06 用户要求) */
+.lightbox__product-pair-note {
+  margin-top: clamp(16px, 3vh, 28px);
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  text-align: center;
+  color: #6b6b6b;
+}
+
+@media (max-width: 767px) {
+  .lightbox__product-pair {
+    flex-direction: column;
+    gap: clamp(20px, 4vh, 32px);
+  }
+}
+
+/* 2026-12-11 用户要求(空气炸锅):图6 底部略微阴影,视觉浮起 */
+.lightbox__product-fig--shadow img {
+  box-shadow: 0 18px 40px rgba(23, 23, 23, 0.16), 0 4px 12px rgba(23, 23, 23, 0.08);
+}
+
+/* 2026-12-11 用户要求(空气炸锅):图9/图8 上下齐平——两图等高,
+   宽度按各自画幅比分配(flex 系数=宽/高比:图9=1792/2400=0.7467,
+   图8=2752/1536=1.7917),等比例缩放不裁切;同日:两图间隙小一点 */
+.lightbox__product-pair--eqh {
+  gap: clamp(8px, 1.5vw, 20px);
+}
+.lightbox__product-pair--eqh .lightbox__product-pair-fig:first-child {
+  flex: 0.7467 1 0;
+}
+.lightbox__product-pair--eqh .lightbox__product-pair-fig:last-child {
+  flex: 1.7917 1 0;
+}
+/* 2026-12-11 用户要求:图9/图8 左右相继滚入——左图先出,左图出一半
+   (0.7s×0.5)时右图接着渐变出现(右图 reveal 过渡延迟 0.35s) */
+.lightbox__product-pair--eqh .lightbox__product-pair-fig:last-child.lightbox__reveal {
+  transition-delay: 0.35s;
+}
+
+/* 图5 图内小字描述(2026-12-06 羽毛钢笔):叠在图5 内部,版心宽度
+   右边二分之一、垂直居中(白字+轻投影保证图上半透明可读) */
+.lightbox__product-fig--note-inner {
+  position: relative;
+}
+
+.lightbox__note-half-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 50%;
+  padding: 0 clamp(16px, 2vw, 36px);
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  text-align: center;
+  /* 2026-12-06 用户改:黑色字、不要阴影 */
+  color: #171717;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  /* 手机:右半区变窄,字号再缩小保证 6 行文字在图内放得下 */
+  .lightbox__note-half-right {
+    padding: 0 clamp(6px, 1.6vw, 10px);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ── 图内左侧三分之一小字(2026-12-11 擦窗机器人图9):叠在图9 内部
+   左侧三分之一、垂直居中(与羽毛钢笔图5 图内小字同款,黑字无阴影) */
+.lightbox__intro-figure--note {
+  position: relative;
+}
+.lightbox__note-third-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 33.333%;
+  padding: 0 clamp(16px, 2vw, 36px);
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  text-align: center;
+  /* 白底图上的黑字,与图5 图内小字一致 */
+  color: #171717;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .lightbox__note-third-left {
+    padding: 0 clamp(6px, 1.6vw, 10px);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ── 图内左侧二分之一小字(2026-12-11 擦窗机器人图11):叠在图11 内部
+   左侧二分之一、垂直居中(与图9 小字同款,黑字无阴影) */
+.lightbox__note-half-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 50%;
+  padding: 0 clamp(16px, 2vw, 36px);
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  text-align: center;
+  color: #171717;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .lightbox__note-half-left {
+    padding: 0 clamp(6px, 1.6vw, 10px);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ── 图内左侧二分之一标题+小字堆叠(2026-12-11 萃茶机图2):垂直居中,
+   标题与下方小字均居中;白底图上黑字(与图内小字同款) */
+.lightbox__note-stack-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 50%;
+  padding: 0 clamp(16px, 2vw, 36px);
+  text-align: center;
+  pointer-events: none;
+}
+.lightbox__note-stack-title {
+  margin: 0 0 clamp(10px, 1.8vh, 18px);
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #171717;
+}
+.lightbox__note-stack-text {
+  margin: 0;
+  font-family: 'PingFang', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-body);
+  line-height: 1.9;
+  white-space: pre-line;
+  color: #171717;
+}
+@media (max-width: 767px) {
+  .lightbox__note-stack-left {
+    padding: 0 clamp(6px, 1.6vw, 10px);
+  }
+  .lightbox__note-stack-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .lightbox__note-stack-text {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ── 图内右侧二分之一标题+小字堆叠(2026-12-12 电煮锅图1):与左侧
+   版同款,仅靠右 */
+.lightbox__note-stack-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 50%;
+  padding: 0 clamp(16px, 2vw, 36px);
+  text-align: center;
+  pointer-events: none;
+}
+.lightbox__note-stack-right .lightbox__note-stack-title {
+  margin-bottom: clamp(10px, 1.8vh, 18px);
+}
+@media (max-width: 767px) {
+  .lightbox__note-stack-right {
+    padding: 0 clamp(6px, 1.6vw, 10px);
+  }
+}
+
+/* ── 橡木展柜横滚轮播(2026-11-25 用户要求):桌面每张图=版心宽度
+   横向排列,下方左右按钮按一次切一张;手机自适应(版心随屏缩、
+   原生滑动+同款按钮)。2026-11-29 用户要求:板块白色背景(背景固定
+   不参与滚动动效)——板块自带白底,上下间隙由 padding 实现
+   (margin 会露出灯箱黑底) ── */
+.lightbox__furn-carousel {
+  background: #ffffff;
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+/* 上方图片紧贴时留一点间隙(2026-11-26 图9 下第二个轮播);
+   2026-11-29 包裹层自带白底,间隙不露灯箱黑底 */
+.lightbox__furn-carousel--spaced {
+  padding-top: clamp(24px, 4vh, 48px);
+  background: #ffffff;
+}
+/* 2026-11-26 用户要求改版:主图居中+右侧半露预览下一张(两侧等宽
+   露出,轨道全宽+左右内边距=露出宽);鼠标按住可左右拖拽(拖拽期间
+   临时关 snap),松手吸附最近一张 */
+.lightbox__furn-track {
+  position: relative; /* 子图 offsetLeft 锚点 */
+  width: 100%;
+  margin: 0;
+  padding: 0 calc(50vw - min(1400px, calc(100vw - 48px)) / 2);
+  scroll-padding: 0 calc(50vw - min(1400px, calc(100vw - 48px)) / 2);
+  display: flex;
+  gap: clamp(16px, 2vw, 32px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+.lightbox__furn-track--dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+.lightbox__furn-track::-webkit-scrollbar {
+  display: none;
+}
+.lightbox__furn-slide {
+  display: block;
+  flex: 0 0 auto;
+  width: min(1400px, calc(100vw - 48px));
+  height: auto;
+  border-radius: 8px;
+  scroll-snap-align: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox__furn-arrows {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(16px, 2.5vh, 28px);
+}
+.lightbox__furn-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 23, 23, 0.25);
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.lightbox__furn-arrow:hover:not(:disabled) {
+  background: var(--accent, #d4783b);
+  border-color: var(--accent, #d4783b);
+  color: #ffffff;
+}
+.lightbox__furn-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+/* 导览点(2026-11-26 用户要求):直接复制首页个人简介面板同款——
+   8px 灰点,当前张变拉长橙色胶囊(24×8 圆角 4)带 0.3s 过渡动效,
+   悬停橙色 60%;手机(<768)变 44px 透明按钮+伪元素圆点防误触 */
+.lightbox__furn-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lightbox__furn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border, #d0d0d0);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+.lightbox__furn-dot--active {
+  background: var(--accent, #d4783b);
+  width: 24px;
+  border-radius: 4px;
+}
+.lightbox__furn-dot:hover:not(.lightbox__furn-dot--active) {
+  background: var(--accent, #d4783b);
+  opacity: 0.6;
+}
+@media (max-width: 767px) {
+  /* 2026-11-26 用户要求:按钮和导览点集中一点、页面居中 */
+  .lightbox__furn-arrows {
+    gap: 10px;
+  }
+  .lightbox__furn-dots {
+    gap: 2px;
+  }
+  .lightbox__furn-dot {
+    width: 30px;
+    height: 44px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox__furn-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border, #d0d0d0);
+    transition: all 0.3s ease;
+  }
+  .lightbox__furn-dot--active {
+    width: 44px;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .lightbox__furn-dot--active::before {
+    width: 24px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--accent, #d4783b);
+  }
+  .lightbox__furn-dot:hover:not(.lightbox__furn-dot--active) {
+    background: transparent;
+  }
+  .lightbox__furn-dot:hover:not(.lightbox__furn-dot--active)::before {
+    background: var(--accent, #d4783b);
+    opacity: 0.6;
+  }
+}
+/* 色彩搭配板块(2026-11-25 用户要求):居中标题+版心图+图下小字;
+   上接横滚轮播(其自带下边距) */
+.lightbox__furn-colors {
+  padding: 0 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+  background: #ffffff;
+}
+/* 图2-1+左右两半小字(2026-11-25 用户要求):版心图下方文字分两栏
+   各占版心一半、各自居中;手机(<768)两栏堆叠 */
+.lightbox__furn-pair {
+  padding: clamp(32px, 6vh, 72px) 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+  background: #ffffff;
+}
+/* 顶部无额外空隙变体(2026-11-26 图7/8 下方小字):上隙由上方图片
+   板块自带下边距提供 */
+.lightbox__furn-pair--tight {
+  padding-top: 0;
+}
+.lightbox__furn-pair-cols {
+  width: min(1400px, calc(100vw - 48px));
+  /* 2026-11-26 用户要求:两段小字紧贴图片底部 */
+  margin: clamp(8px, 1.5vh, 16px) auto 0;
+  display: flex;
+  gap: clamp(16px, 3vw, 48px);
+}
+.lightbox__furn-pair-col {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: #555555;
+}
+/* 2026-11-26 用户要求:左右两栏每行都居中对齐——每行收缩成行宽
+   再在栏内居中(与文字撑满整栏的观感区分开) */
+.lightbox__furn-pair-col p {
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .lightbox__furn-pair-cols {
+    flex-direction: column;
+    gap: clamp(16px, 3vh, 28px);
+  }
+}
+/* 图2-2+图下三行小字(2026-11-26 用户要求):上接 pair 板块自带
+   下边距即"空两行"间隙 */
+.lightbox__furn-plant {
+  padding: 0 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+  background: #ffffff;
+}
+/* 四宫格(2026-11-26 系列家具落地实景 用户要求):2×2 网格,横竖等距
+   (同一 gap)、左贴版心左/右贴版心右(容器=版心宽 min(1400,vw−48)
+   居中,两列 1fr) */
+.lightbox__furn-grid {
+  width: min(1400px, calc(100vw - 48px));
+  margin: 0 auto clamp(48px, 8vh, 96px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.8vw, 24px);
+}
+.lightbox__furn-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+/* 四宫图间隙更小变体(2026-11-26 用户要求,系列家具落地实景):
+   2026-11-26 再改:与下方小字的间隙也小一点 */
+.lightbox__furn-grid--tight {
+  gap: clamp(8px, 1.2vw, 16px);
+  margin-bottom: clamp(16px, 2.5vh, 32px);
+}
+/* 图7/8 等高变体(2026-11-26 用户要求):两图上下边缘同一水平线
+   (统一 2:3 画框+cover 居中裁切);图间间隙参考四宫图;与下方
+   小字间隙也小一点 */
+.lightbox__furn-grid--even {
+  gap: clamp(8px, 1.2vw, 16px);
+  margin-bottom: clamp(16px, 2.5vh, 32px);
+}
+.lightbox__furn-grid--even img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+/* 四宫图下居中小字(2026-11-26 用户要求):间隙由四宫格自带下边距
+   提供,文字块自身不再叠加;2026-11-26 再改:与下方图7/8 的间隙
+   大一点 */
+.lightbox__furn-real-note {
+  padding: 0 24px clamp(80px, 12vh, 144px);
+  text-align: center;
+  background: #ffffff;
+}
+.lightbox__furn-real-note .lightbox__furn-opening-note {
+  margin-top: 0;
+}
+
+/* ── 可编辑家具引言(2026-11-19 用户要求):首图下四分之一页留白+居中
+   超大字 What？+居大标题+居中标准字体+版心左缘小字;手机(<768)按
+   常设规则(大留白标题)缩为小间隙 ── */
+.lightbox__furn-intro {
+  background: #ffffff;
+  text-align: center;
+  padding: clamp(40px, 6vh, 64px) 24px;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .lightbox__furn-intro {
+    /* 首图下留白(2026-11-19 用户三度调整:25vh→12vh→16vh,间隙太大) */
+    padding: clamp(100px, 16vh, 240px) 24px 0;
+  }
+}
+.lightbox__furn-what {
+  /* 2026-11-19 用户要求:与大标题间隙再缩小(16→10px) */
+  margin: 0 0 clamp(4px, 1vh, 10px);
+  font-family: var(--font);
+  font-size: clamp(48px, 7vw, 112px);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  color: #171717;
+}
+/* 2026-11-19 用户后续调整:间隙太大——取消 50vh 居中带,What? 随
+   文本自然流动(视觉中心对齐被"间隙缩小"取代);手机自然流动不变 */
+@media (min-width: 768px) {
+  .lightbox__furn-what {
+    margin-bottom: clamp(4px, 1vh, 10px);
+  }
+}
+.lightbox__furn-title {
+  /* 2026-11-22 用户要求:下方标准句稍微上移(标题下间隙减半) */
+  margin: 0 0 clamp(4px, 1vh, 12px);
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  color: #171717;
+}
+.lightbox__furn-std {
+  /* 2026-11-19 用户要求:与下方 1+n 小字的间隙大一点(43→76px);
+     2026-11-22 字号大一些(16→18-22) */
+  margin: 0 0 clamp(40px, 7vh, 80px);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.9;
+  color: #333333;
+}
+/* 小字:左对齐版心左缘(min(1400,vw−48) 居中块内 text-align:left);
+   三行各自成段(span block)。2026-11-19 起与右侧配图同行:外层
+   .lightbox__furn-noterow 提供版心宽 */
+.lightbox__furn-noterow {
+  width: min(1400px, calc(100vw - 48px));
+  margin: 0 auto;
+  position: relative; /* 桌面:配图绝对定位锚点 */
+}
+.lightbox__furn-note {
+  margin: 0;
+  text-align: left;
+  /* 桌面给右侧配图让位(2026-11-25 新图 2.36:1,按 17vw 预留) */
+  padding-right: clamp(230px, 17vw, 340px);
+  /* 2026-11-22 用户要求:与上方小字(开场/图111 说明)字号一致 */
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: #555555;
+}
+/* 右侧配图(2026-11-19 用户要求):2026-11-25 用户要求——图上下与
+   左边文字上下平行(height:100%=文字块高,width:auto 按 2.36:1 比例)、
+   右边贴版心右缘(right:0)、无圆角;手机堆叠到文字下方、全宽 */
+.lightbox__furn-note-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  border-radius: 0;
+}
+@media (max-width: 767px) {
+  .lightbox__furn-noterow {
+    position: static;
+  }
+  .lightbox__furn-note {
+    padding-right: 0;
+  }
+  .lightbox__furn-note-img {
+    position: static;
+    transform: none;
+    /* 2026-11-26 用户要求:手机端图1 堆到文字下方时缩小、居中;
+       同日再改:更小一点 + 与上方文字留一些间隙;同日三改:再小一点 */
+    width: min(160px, 44%);
+    height: auto;
+    margin: clamp(14px, 2.5vh, 20px) auto 0;
+    display: block;
+  }
+}
+.lightbox__furn-note span {
+  display: block;
+}
+
+/* ── 引言半页 + 页面宽度大图(2026-11-18 流刃):首图下 50vh 白底居中
+   标题(样式与氚管灯外壳页 shell-title 同档);图 1 页面宽度常设规则
+   (≤767 贴边无圆角/≥768 版心 min(1400,vw−48) 圆角 8px,2026-11-14);
+   图下两段小字居中贴图(2-1 caption 同款,行高 1.9 半行距) ── */
+.lightbox__intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 手机(<768):2026-11-18 用户常设规则——大留白标题在手机只留一点
+     距离、视觉分隔即可;桌面(≥768)恢复半页 50vh(见下方 media) */
+  padding: clamp(40px, 6vh, 64px) 24px;
+  box-sizing: border-box;
+  text-align: center;
+  background: #ffffff;
+}
+@media (min-width: 768px) {
+  .lightbox__intro {
+    min-height: 50vh;
+    min-height: 50svh;
+    padding: clamp(48px, 8vh, 96px) 24px;
+  }
+}
+.lightbox__intro-title {
+  /* 收缩包住文字 */
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 0 auto;
+  font-family: var(--font);
+  /* 全站统一标题档(与 shell-title/「设计目的」标题同档) */
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  color: #171717;
+}
+/* 大标题下一行居中正常字号(2026-11-22 影刃用户要求) */
+.lightbox__intro-sub {
+  margin: clamp(12px, 2vh, 24px) 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  color: #555555;
+}
+/* 图 1:2026-11-18 用户明确「页面宽度=左右贴住页面左右」——全档
+   通栏贴边(非版心)、无圆角、宽度随视口响应式缩放 */
+.lightbox__intro-figure {
+  margin: 0;
+  width: 100%;
+  background: #ffffff;
+}
+/* 顶部渐变透明(2026-11-22 影刃图1 用户要求):图顶白色渐变向下
+   淡出,与上方白色标题区融合;带高与首图底溶解带同档 */
+.lightbox__intro-figure--topfade {
+  position: relative;
+}
+.lightbox__intro-figure--topfade::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(48px, 16%, 160px);
+  background: linear-gradient(to bottom, #ffffff 0%, transparent 100%);
+  pointer-events: none;
+}
+/* 页面左三分之一叠正常字号描述(2026-11-22 影刃图2 用户要求):
+   绝对定位在图左 1/3 区、垂直居中、白字(深色图) */
+.lightbox__intro-figure--desc {
+  position: relative;
+}
+.lightbox__intro-desc-left {
+  position: absolute;
+  /* 2026-11-22 用户要求:文字在页面左 1/3 区域的居中位置(不贴左缘)
+     ——left/right 划定左 1/3 区,margin auto + max-content 块在其内
+     水平居中;≤767 全宽居中 */
+  left: 0;
+  right: calc(100% - 33.333%);
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: calc(33.333% - 24px);
+  margin: 0 auto;
+  text-align: center;
+  white-space: pre-line; /* 三行描述按 \n 换行 */
+  /* 2026-11-22 用户要求:正常字号改标题字号(全站统一标题档);
+     同日再改:不加粗、字号只比正常字号大一点 */
+  font-family: var(--font);
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  color: #ffffff;
+}
+/* 描述上方小标题(2026-11-22 用户要求):比大标题更大的字号;
+   同日再改:缩小一些;同日再改:与大标题同字号(全站统一标题档) */
+.lightbox__intro-desc-title {
+  display: block;
+  margin-bottom: clamp(12px, 2vh, 24px);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: #ffffff;
+}
+/* 页面右二分之一文字描述(2026-11-22 影刃图3 用户要求):垂直居中;
+   同日改与图2 描述同款大标题字号+每一行居中对齐;同日再改:文字在
+   右 1/2 区域的居中位置(非贴右缘)——left/right 划定右半区,margin
+   auto + max-content 块在其内水平居中;≤767 全宽居中 */
+.lightbox__intro-desc-right {
+  position: absolute;
+  left: 50%;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: calc(50% - 24px);
+  margin: 0 auto;
+  text-align: center;
+  white-space: pre-line;
+  /* 2026-11-22 用户再改:与图2 描述同档——不加粗、比正常字号大一点 */
+  font-family: var(--font);
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  color: #ffffff;
+}
+@media (max-width: 767px) {
+  /* 2026-12-12 用户要求:影刃图2/3/4 与其小字不再叠在同一页,
+     小字移到对应图片下方正常流式排布(深色内页白字保持可读) */
+  .lightbox__intro-desc-left,
+  .lightbox__intro-desc-right {
+    position: static;
+    transform: none;
+    top: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 14px 24px 0;
+  }
+}
+/* 版心宽度左右分栏(2026-11-22 影刃图5 用户要求):左半图+右半文字,
+   两栏垂直居中;手机堆叠 */
+.lightbox__intro-split {
+  width: min(1400px, calc(100vw - 48px));
+  /* 2026-11-22 用户要求:与上下内容留一些间隙 */
+  margin: clamp(24px, 4vh, 48px) auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+.lightbox__intro-split-fig {
+  flex: 1;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lightbox__intro-split-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lightbox__intro-split-desc {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  white-space: pre-line;
+  font-family: var(--font);
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  color: #ffffff;
+}
+@media (max-width: 767px) {
+  .lightbox__intro-split {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .lightbox__intro-split-fig {
+    width: 100%;
+  }
+}
+/* 页面宽度图下方居中标题+小字(2026-11-22 影刃图6 用户要求):整体
+   居中页面对齐;标题复用 desc-title 同档,小字 13-15px */
+.lightbox__intro-below {
+  padding: clamp(32px, 5vh, 56px) 24px clamp(56px, 9vh, 120px);
+  text-align: center;
+}
+.lightbox__intro-below-note {
+  margin: 0;
+  white-space: pre-line;
+  /* 2026-11-22 用户要求:与上面描述小字同字号 */
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.7;
+  color: #b0b0b0;
+}
+.lightbox__intro-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.lightbox__intro-caption {
+  /* 2026-11-18 用户要求:文字加大、与图 1 之间留一点间隙(不紧贴) */
+  padding: clamp(12px, 2vh, 20px) 24px 0;
+  text-align: center;
+}
+.lightbox__intro-caption p {
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 19px);
+  line-height: 1.9;
+  color: #555555;
+}
+/* 第二段:上一段后空一行(1.9em=一行高),同款居中 */
+.lightbox__intro-caption2 {
+  margin-top: 1.9em;
+}
+/* 视频下小字(2026-11-18 流刃):居中,标准小字号(比图1 caption 小一档),
+   与视频留一点间隙;多行描述(视频4)每行一个 <p> */
+.lightbox__intro-vcap {
+  padding: clamp(12px, 2vh, 20px) 24px 0;
+  text-align: center;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.9;
+  color: #555555;
+}
+.lightbox__intro-vcap p {
+  margin: 0;
+}
+/* 多张页面宽度图之间的间距(图2 起):clamp(24px,4vh,48px) */
+.lightbox__intro-figure + .lightbox__intro-figure {
+  margin-top: clamp(24px, 4vh, 48px);
+}
+/* 图5-1 与下方图6 之间(2026-11-29):间隙已由图5-1 自身白色
+   padding-bottom 提供,取消图6 的透明上距(否则露灯箱黑底) */
+.lightbox__intro-figure--goal + .lightbox__intro-figure {
+  margin-top: 0;
+}
+/* "空一点点"(2026-11-18 图5):比常规间距小;同日再缩小一点点 */
+.lightbox__intro-figure + .lightbox__intro-figure--tight {
+  margin-top: clamp(8px, 1.5vh, 16px);
+}
+/* 上下黏在一起零间隙(2026-11-18 图7) */
+.lightbox__intro-figure + .lightbox__intro-figure--flush {
+  margin-top: 0;
+}
+/* 大标题段(图2 下图3 上):2026-11-18 用户要求上下留白一致(曲线已删);
+   手机(<768):上下留一点、视觉分隔即可;桌面(≥768):上下各约 1/4
+   页面高度(25vh)。标题复用 .lightbox__intro-title 同档 */
+.lightbox__intro-heading {
+  padding: clamp(40px, 6vh, 64px) 24px;
+  text-align: center;
+  background: #ffffff;
+}
+/* 引言视频(2026-11-18 流刃):自然比例 */
+.lightbox__intro-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 原生分辨率居中(2026-11-22 影刃步骤视频):源 680px 小视频放大到
+   版心会糊,按原生宽居中显示 */
+.lightbox__intro-video--native {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+/* 影刃四个步骤视频圆角加大(2026-11-22 用户要求,只改这四个,
+   其他视频保持 8px):8→16px;须双类选择器压过 --core img/video
+   的 8px 规则 */
+.lightbox__intro-figure--core .lightbox__intro-video--round {
+  border-radius: 16px;
+}
+/* 步骤标题(2026-11-22 影刃用户要求):居中大标题档;
+   同日用户要求:与上方视频的间隙大一点(2.5vh→5vh) */
+.lightbox__intro-step {
+  margin: 0;
+  padding: clamp(32px, 5vh, 64px) 24px clamp(12px, 2vh, 24px);
+  text-align: center;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  color: #171717;
+}
+.lightbox__intro-step--dark {
+  color: #ffffff;
+}
+/* 步骤视频下居中小字(2026-11-22 影刃用户要求):与图6 小字同档 */
+.lightbox__intro-step-note {
+  margin: 0;
+  padding: clamp(12px, 2vh, 24px) 24px clamp(24px, 4vh, 48px);
+  text-align: center;
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.7;
+  color: #b0b0b0;
+}
+/* 视频是版心宽度(2026-11-18 用户明确,非页面宽度):全档居中
+   min(1400,vw−48)+圆角 8px;图9/图10 也是版心宽度(同日用户要求) */
+.lightbox__intro-figure--core {
+  margin: 0 auto;
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+}
+/* 图5-1(2026-11-29 钢笔式毛笔「目标」下方):背景白色;上方与目标
+   小字只留两行空位;下方与图6 间隙大一点 */
+.lightbox__goal--image {
+  padding-bottom: 0;
+}
+/* 目标板块的调研组自带 100px 底距,有图5-1 时清零,间隙交给图块
+   自己的 padding-top(两行空位) */
+.lightbox__research-group--goal {
+  padding-bottom: 0;
+}
+.lightbox__intro-figure--goal {
+  /* 2026-11-29 用户要求:图5-1 左右两边也要白色——figure 拉通全宽
+     (白底满宽),图本身仍居中保持版心宽度 */
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  padding-top: clamp(36px, 5vh, 52px);
+  /* 下间隙用 padding(白底内)而非 margin——margin 是透明的,
+     会露出灯箱黑底(2026-11-29 用户:背景要白色) */
+  padding-bottom: clamp(48px, 8vh, 96px);
+  margin-bottom: 0;
+}
+.lightbox__intro-figure--goal img {
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.lightbox__intro-figure--core .lightbox__intro-video,
+.lightbox__intro-figure--core img {
+  border-radius: 8px;
+}
+/* 视频带全宽白底(2026-12-03 陀螺灯灯光视频):figure 拉通全宽,
+   视频本身仍居中保持版心宽度,左右两侧白色 */
+.lightbox__intro-figure--light {
+  width: 100%;
+  max-width: none;
+}
+.lightbox__intro-figure--light .lightbox__intro-video {
+  width: calc(100vw - 48px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+/* 图4/图5 之间标题(2026-12-03 陀螺灯):黑底白字;与图4 留一点
+   间隙(上 padding),紧挨图5(下 padding 小) */
+.lightbox__glow-title {
+  background: #000000;
+  padding: clamp(32px, 5vh, 56px) 24px clamp(8px, 1.5vh, 16px);
+  text-align: center;
+}
+.lightbox__glow-title-text {
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: #ffffff;
+}
+/* 图5 下小字(2026-12-03 陀螺灯):黑底白字三行居中 */
+.lightbox__glow-note {
+  background: #000000;
+  padding: clamp(24px, 4vh, 40px) 24px clamp(48px, 8vh, 96px);
+  text-align: center;
+}
+.lightbox__glow-note-text {
+  width: -webkit-fit-content;
+  width: fit-content;
+  max-width: 760px;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.85);
+}
+.lightbox__glow-note-text p {
+  margin: 0;
+}
+/* 第二标题段(2026-11-18 流刃):视频下图4 上;手机(<768)留一点分隔,
+   桌面(≥768)与第一标题段一致——上下各约 1/4 页面高度(25vh) */
+.lightbox__intro-subheading {
+  padding: clamp(40px, 6vh, 64px) 24px;
+  text-align: center;
+  background: #ffffff;
+}
+/* 紧贴中文大标题的英文大标题(2026-11-22 影刃用户要求):同大标题
+   字号、零间距 */
+.lightbox__intro-en {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: #171717;
+}
+.lightbox__intro-heading--dark .lightbox__intro-en {
+  color: #ffffff;
+}
+@media (min-width: 768px) {
+  .lightbox__intro-heading,
+  .lightbox__intro-subheading {
+    padding: clamp(160px, 25vh, 320px) 24px;
+  }
+  /* 问题剖析(2026-12-03 夹爪笔):与上方四行字、下方图1 间隙一样大 */
+  .lightbox__problem-heading {
+    padding: clamp(72px, 10vh, 128px) 24px;
+  }
+}
+/* 橡木展柜标题(2026-11-25 用户要求):四分之一页太宽,适当缩小上下
+   空隙(约减半);同日再改:与下方横滚图片板块离近一点(下空隙再收窄);
+   手机沿用基础小间隙 */
+@media (min-width: 768px) {
+  .lightbox__furn-oak-heading {
+    padding: clamp(96px, 13vh, 192px) 24px clamp(32px, 5vh, 64px);
+  }
+  /* 2026-12-11 用户再改(萃茶机):大标题与小标题间隙再小一点;
+     必须在 furn-oak 之后,后者 shorthand 会覆盖早写的 padding-bottom */
+  .lightbox__intro-heading--tightsub {
+    padding-bottom: clamp(4px, 1vh, 12px);
+  }
+}
+/* 产品解读标题(2026-11-29 用户调整):25vh→13vh/5vh 太小,取中间档
+   18vh/9vh;手机沿用基础小间隙 */
+@media (min-width: 768px) {
+  .lightbox__product-heading {
+    padding: clamp(128px, 18vh, 256px) 24px clamp(64px, 9vh, 128px);
+  }
+}
+/* 系列家具落地实景标题(2026-11-26 用户要求):与上方小字间隙也小
+   一点(14vh 档)但仍大于与下方四宫图的间隙(6vh 档)——视觉上与下方
+   四宫格构成一个板块 */
+@media (min-width: 768px) {
+  .lightbox__furn-real-heading {
+    padding: clamp(100px, 14vh, 200px) 24px clamp(40px, 6vh, 80px);
+  }
+}
+/* 深色内页变体(2026-11-22 影刃用户要求"卡片内背景黑色"):必须放在
+   上方基础规则之后(同权重后者胜)——首图溶解终点与静态渐变带改黑、
+   标题块/大图容器黑底、标题白字、图1 顶部渐变改黑(与上方黑色标题
+   区融合) */
+.lightbox__first--fade-dark {
+  --first-fade-to: #000000;
+}
+.lightbox__first--fade-dark .lightbox__first-fade {
+  background: linear-gradient(to bottom, transparent 0%, #000000 100%);
+}
+.lightbox__intro-heading--dark {
+  background: #000000;
+}
+/* 「最终众筹价格」(2026-11-29 影刃图12 上):与视频6 留一定间隙的
+   中等留白档(小于 25vh 大标题档);手机沿用基础小间隙 */
+@media (min-width: 768px) {
+  .lightbox__intro-heading--price {
+    padding: clamp(48px, 8vh, 96px) 24px clamp(32px, 5vh, 64px);
+  }
+}
+.lightbox__intro-heading--dark .lightbox__intro-title {
+  color: #ffffff;
+}
+.lightbox__intro-heading--dark .lightbox__intro-sub {
+  color: #b0b0b0;
+}
+.lightbox__intro-figure--dark {
+  background: #000000;
+}
+.lightbox__intro-figure--dark.lightbox__intro-figure--topfade::after {
+  background: linear-gradient(to bottom, #000000 0%, transparent 100%);
+}
+
+/* ── 滚动触发进场动效(2026-11-22 影刃用户要求):卡片内引言区全部内容
+   (标题/文字/图片/视频块)滚入视口时淡入上移。.lightbox__reveal 由 JS
+   注入(无 JS 则内容直显),IO 命中加 .is-revealed 一次性展示(向上回滚
+   不重放);只动 opacity/transform,位移量按视口高 clamp(小屏位移小);
+   reduced-motion 直显、无动画 ── */
+.lightbox__reveal {
+  opacity: 0;
+  transform: translateY(clamp(16px, 3vh, 36px));
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.lightbox__reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
@@ -1710,7 +3397,7 @@
   left: clamp(16px, 2.5vw, 36px);
   bottom: clamp(14px, 2.5vh, 32px);
   margin: 0;
-  font-size: clamp(15px, 1.5vw, 18px);
+  font-size: clamp(18px, 1.6vw, 20px);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -1811,6 +3498,24 @@
   object-fit: cover;
 }
 
+/* 视频6(2026-11-18 用户要求):页面宽度通栏贴边(非版心)。父容器
+   .lightbox__compact-inner 宽 min(1400,vw−48) 居中——显式负边距把
+   100vw 盒子拉回视口左右缘(auto 边距在该嵌套下被解析成 0/−520
+   不居中,故用 calc 显式给)。无圆角;16:9 防 CLS */
+.lightbox__compact-video2-box {
+  width: 100vw;
+  margin: clamp(24px, 4vh, 48px) calc((min(1400px, 100vw - 48px) - 100vw) / 2) 0;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+.lightbox__compact-video2 {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (max-width: 768px) {
   .lightbox__compact {
     padding: 0 0 80px;
@@ -1873,6 +3578,25 @@
 
 /* Short orange underline, centered under the title */
 .lightbox__finalstack-title-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* 大标题下同款橙色短横线(2026-11-29 用户要求:最终呈现/产品解读/
+   书写工具行业宏观背景分析,与「最终众筹价格」下横线一致) */
+.lightbox__intro-title-accent {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 14px;
+}
+.lightbox__intro-title-accent::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -2016,12 +3740,14 @@
   padding: 0 80px;
 }
 
-/* 「浏览其他作品」此前继承浏览器 h2 默认样式,补全站统一标题档(2026-10-22) */
+/* 「浏览其他作品」此前继承浏览器 h2 默认样式,补全站统一标题档(2026-10-22);
+   2026-12-03 用户改:大标题→小标题 */
 .lightbox__related .lightbox__section-heading {
   font-family: var(--font);
-  font-size: var(--fs-title);
+  font-size: var(--fs-small);
   font-weight: var(--fw-title);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em; /* 抵消末字后的字距,视觉居中 */
   text-align: center;
   margin-bottom: 40px;
 }
@@ -2035,9 +3761,9 @@
   --rc-depth: 0.6;
   --rc-perspective: 3;
   --rc-falloff: 0.56;
-  --rc-fade: 0.1;
-  --rc-card: clamp(240px, 24vw, 340px);
-  --rc-gap: 0.05;
+  --rc-fade: 0.18; /* 2026-12-04 用户改:最边上的卡片向两侧虚化一点(0.1→0.18) */
+  --rc-card: clamp(280px, 28vw, 400px); /* 2026-12-04 用户改:中间卡片再大一点(240/24vw/340→280/28vw/400) */
+  --rc-gap: 0.08; /* 2026-12-04 用户改:最左/最右卡片只露出一小点(0.05→0.08) */
   position: relative;
 }
 
@@ -2045,7 +3771,8 @@
   .lightbox__related-carousel {
     --rc-rotate: 38deg;
     --rc-depth: 0.5;
-    --rc-card: clamp(220px, 30vw, 300px);
+    /* 2026-12-04 用户改:左右卡片相应放大一点点 */
+    --rc-card: clamp(240px, 34vw, 320px);
   }
 
   /* Toy-1 平板(640-1023):图全幅铺满(右缘=视口最右),标语移至图下、
@@ -2082,8 +3809,8 @@
   .lightbox__related-carousel {
     --rc-rotate: 30deg;
     --rc-depth: 0.4;
-    --rc-fade: 0.05;
-    --rc-card: clamp(190px, 62vw, 236px);
+    --rc-fade: 0.1; /* 2026-12-04 用户改:最边上的卡片向两侧虚化一点(0.05→0.1) */
+    --rc-card: clamp(200px, 64vw, 260px); /* 2026-12-04 用户改:左右卡片相应放大一点点 */
   }
 }
 
@@ -2110,7 +3837,8 @@
 /* ── Stage — flat plane the 3D cards hang off ── */
 .lightbox__related-stage {
   position: relative;
-  height: calc(var(--rc-card) * 0.75);
+  /* 2026-12-03 用户改:每框 4:3(×0.75)→16:9 */
+  height: calc(var(--rc-card) * 9 / 16);
   transform-style: preserve-3d;
   user-select: none;
   /* 关键(2026-11-07 修复):卡片 translateZ 负值退到本平面之后,stage 的
@@ -2175,13 +3903,15 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 36px 18px 14px;
+  /* 2026-12-03 用户改:框变 16:9 后收紧信息层内边距 */
+  padding: 24px 14px 10px;
   color: #fff;
 }
 
 .lightbox__related-card-title {
   font-family: var(--font);
-  font-size: var(--fs-title);
+  /* 2026-12-03 用户改:大标题→小标题 */
+  font-size: var(--fs-small);
   font-weight: var(--fw-title);
   letter-spacing: -0.01em;
   color: #fff;
@@ -2309,11 +4039,37 @@
     transform: none !important;
   }
 
-  /* Toy-1:手机标语图下左对齐,左侧留白与页面一致(2026-10-22) */
+  /* mini打火机(2026-11-26 用户要求):首图标语在最顶层,盖过图底
+     渐变黑(::after z1 会压暗标语,这里改 relative+z2 提到其上)。
+     2026-12-12 修复:桌面 .lightbox__hero--lighter 规则(0,3,0)的
+     left:75% + translate(-50%,-50%) 比本块通用复位(0,2,0)优先级高,
+     手机端标语被顶上移 35px 叠进图内(白字盖在亮图上不可见);
+     此处同优先级把 left/transform 复位,标语回到图下黑底正常显示 */
+  .lightbox__hero--lighter .lightbox__hero-tagline--right {
+    position: relative;
+    z-index: 2;
+    left: auto;
+    top: auto;
+    right: auto;
+    transform: none;
+  }
+  /* 氚管吊坠(2026-11-26 用户要求):首图标语同样放最顶层 */
+  .lightbox__hero--pendant2 .lightbox__hero-tagline--left {
+    position: relative;
+    z-index: 2;
+  }
+  /* 陀螺灯(2026-11-26 用户要求):首图标题放顶层,盖过图底渐变 */
   .lightbox__hero--toy1 .lightbox__hero-tagline--left {
-    align-items: flex-start;
-    align-self: stretch; /* 覆盖 wrap 的 align-items:center——标语容器撑满宽、文字靠左 */
-    text-align: left;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Toy-1:手机标语放首图下方(2026-10-22 左对齐;2026-11-26 用户改:
+     居中放在首图下面) */
+  .lightbox__hero--toy1 .lightbox__hero-tagline--left {
+    align-items: center;
+    align-self: stretch;
+    text-align: center;
     padding: 20px 24px 0;
   }
 
@@ -2608,7 +4364,7 @@
 
 .lightbox__light-demo-caption {
   font-family: var(--font);
-  font-size: clamp(15px, 1.3vw, 17px);
+  font-size: clamp(15px, 1.3vw, 18px);
   font-weight: var(--fw-body);
   line-height: 1.9;
   color: rgba(255, 255, 255, 0.62);
@@ -2646,10 +4402,20 @@
   margin: 0;
   text-align: center;
   font-family: var(--font);
-  font-size: clamp(15px, 1.5vw, 18px); /* 全站小字档加大一档(2026-10-23 用户要求) */
+  font-size: clamp(18px, 1.6vw, 20px); /* 全站小字档加大一档(2026-10-23 用户要求) */
   font-weight: var(--fw-body);
   line-height: 1.9;
   color: rgba(255, 255, 255, 0.85);
+}
+/* 2026-12-12 用户要求:手机端图2 与其小字不再叠在同一页,
+   小字移到图片下方正常流式排布(板块黑底,白字保持可读) */
+@media (max-width: 767px) {
+  .lightbox__light-demo-figure-caption {
+    position: static;
+    transform: none;
+    width: auto;
+    padding: 12px 20px 0;
+  }
 }
 .lightbox__light-demo-figure-caption p {
   margin: 0;
@@ -2680,7 +4446,7 @@
   padding: 0 clamp(24px, 4vw, 80px);
   text-align: center;
   font-family: var(--font);
-  font-size: clamp(17px, 1.9vw, 24px);
+  font-size: clamp(18px, 1.9vw, 24px);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.5;
@@ -2691,6 +4457,27 @@
    圆角 8px、aspect-ratio 预留防 CLS */
 .lightbox__light-demo-figure3 {
   margin: clamp(24px, 4vh, 48px) 0 0; /* 左右必须 0,否则默认 40px 破坏通栏 */
+  position: relative; /* 2026-11-29:图内叠大标题的定位锚点 */
+}
+/* 图4 大标题(2026-11-29 用户要求):页面左边二分之一居中
+   (标题中心 = 页面 25% 处),垂直居中,白字两行 */
+.lightbox__light-demo-fig3-title {
+  position: absolute;
+  left: 25%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-size: var(--fs-title);
+  font-weight: var(--fw-title);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: #ffffff;
+  pointer-events: none;
+}
+.lightbox__light-demo-fig3-title span {
+  display: block;
 }
 .lightbox__light-demo-img3 {
   display: block;
@@ -2716,16 +4503,11 @@
   border-radius: 8px;
   background: #000;
 }
-.lightbox__light-demo-figure4-caption {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  top: clamp(20px, 4vh, 44px);
-  width: min(1200px, calc(100% - 48px));
-  text-align: center;
-  font-size: clamp(15px, 1.5vw, 18px);
-  line-height: 1.9;
-  color: rgba(255, 255, 255, 0.85);
+/* 图 5 上方大标题「每一毫米都有其职责。」(2026-11-29 用户要求:
+   原图顶小字改为大标题档+橙色短横线;与图 5 的间隙由图自身的
+   margin-top 提供) */
+.lightbox__light-demo-figure4-title {
+  margin: clamp(48px, 8vh, 96px) 0 0;
 }
 
 /* 图 6(2026-10-23,图 5 下方):全屏贴边(左右贴住网页两边,无圆角),
@@ -2839,7 +4621,8 @@
 }
 .lightbox__pen2-mid-img {
   display: block;
-  width: clamp(35px, 7vw, 90px); /* 2.5em 跟随 --fs-title(2026-11-15 字号统一) */
+  width: clamp(60px, 12.5vw, 165px); /* 2.5em 跟随 --fs-title(2026-11-15 字号统一);
+     2026-12-03 用户要求:再放大一点(90→104→124→165) */
   height: auto;
   aspect-ratio: 2400 / 1792; /* 6-0 原图画幅,防 CLS */
 }
@@ -2854,7 +4637,7 @@
   max-width: 1000px;
   text-align: center;
   font-family: var(--font);
-  font-size: clamp(15px, 1.4vw, 18px);
+  font-size: clamp(18px, 1.5vw, 20px);
   font-weight: var(--fw-body);
   line-height: 1.9;
   letter-spacing: 0.02em;

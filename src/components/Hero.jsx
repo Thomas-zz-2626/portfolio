@@ -74,10 +74,8 @@ function Hero() {
   return (
     <section id="hero" className="hero" ref={containerRef}>
       <div className="hero__inner">
-        <div className="hero__kicker">
-          <span className="hero__line" />
-          <span className="hero__label">Industrial Designer</span>
-        </div>
+        {/* 2026-12-06 用户要求:去掉第一页的 Industrial Designer 一行;
+           主标题+副标题随之在页面垂直居中 */}
         <h1
           className="hero__title"
           ref={titleRef}
@@ -113,7 +111,11 @@ function Hero() {
                 focusable="false"
               >
                 {LOGIC_PATHS.map((p, i) => (
-                  <path key={i} d={p.d} />
+                  /* g(索引 2)=外轮廓+碗内孔两段子路径:并集外轮廓与
+                     内孔绕向一致,默认 nonzero 在 hover 填色时会把内孔
+                     填实;evenodd 按奇偶填充,内孔保持镂空(2026-12-06
+                     用户报 bug 修复;其他字母维持默认规则不变) */
+                  <path key={i} d={p.d} fillRule={i === 2 ? 'evenodd' : undefined} />
                 ))}
               </svg>
             </span>

@@ -225,7 +225,38 @@ export default function ScrollWordReveal({ text, images = [], kicker = '滚动�
   const counter = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
 
   return (
-    <section className={`swr${staticMode ? ' swr--static' : ''}`} ref={targetRef}>
+    <section className={`swr${staticMode ? ' swr--static' : ''}${isMobile ? ' swr--mobile' : ''}`} ref={targetRef}>
+      {isMobile ? (
+        /* 手机端(2026-11-26 用户要求):大段文字拆成四小段、每张图下方
+           放一小段;去掉「滚动阅读」与橙色进度条;电脑网页端不变 */
+        <div className="swr__mobile">
+          {items.map((img, i) => {
+            const start = img.wordIndex || 0
+            const isLast = i + 1 === items.length
+            /* 2026-12-12 用户要求:最后一张图(图1-4)下面零散的一小句
+               (「永久封存在金属表面。」等)上移,并入上一张图(图1-3)
+               下方的那一段,连成整段;最后一张图下方不再单独出字 */
+            const isPrevLast = i + 2 === items.length
+            const end = isPrevLast ? words.length : (i + 1 < items.length ? items[i + 1].wordIndex : words.length)
+            return (
+              <div className="swr__mobile-item" key={i}>
+                <figure className="swr__card">
+                  <img
+                    src={img.src}
+                    alt={img.alt || ''}
+                    className="swr__card-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                {!isLast && (
+                  <p className="swr__mobile-text">{words.slice(start, end).join('')}</p>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      ) : (
       <div className="swr__inner">
         {/* ── 左:固定图片区 ── */}
         <div className="swr__media">
@@ -297,6 +328,7 @@ export default function ScrollWordReveal({ text, images = [], kicker = '滚动�
           </div>
         </div>
       </div>
+      )}
     </section>
   )
 }

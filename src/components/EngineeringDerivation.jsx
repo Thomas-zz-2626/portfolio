@@ -34,7 +34,10 @@ export default function EngineeringDerivation() {
   return (
     <section className="engder">
       <div className="engder__inner">
-        <h2 className="engder__title">工程推演</h2>
+        <h2 className="engder__title">
+          {/* 2026-11-29 用户要求:标题下橙色短横线 */}
+          <span className="lightbox__intro-title-accent">工程推演</span>
+        </h2>
         <div className="engder__row">
           {IMAGES.map((f) => {
             const lqip = getLqip(f.src)
